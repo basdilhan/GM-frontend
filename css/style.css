@@ -1,0 +1,644 @@
+/* Base Variables & Theming */
+:root {
+  --primary-color: #1F4D3A;
+  /* Dark Green */
+  --secondary-color: #556B2F;
+  /* Olive Green */
+  --neutral-color: #3A3A3A;
+  /* Matte Gray */
+  --bg-color: #111111;
+  /* Deep Black */
+  --accent-color: #E6C547;
+  /* Soft Yellow */
+  --accent-hover: #D4B230;
+  /* Darker Yellow Hover */
+  --text-dark: #f8f9fa;
+  /* Inverted for dark theme */
+  --text-light: #f8f9fa;
+  /* Consistent light text */
+  --transition-speed: 0.3s;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-color);
+  color: #e0e0e0;
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 50vw;
+  height: 50vh;
+  background: url('../images/GM.png') no-repeat center center;
+  background-size: contain;
+  opacity: 0.04;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Typography elements */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-light);
+  /* Enforce light headings by default */
+}
+
+/* Utility Classes */
+.bg-olive {
+  background-color: var(--secondary-color) !important;
+  color: var(--text-light);
+}
+
+.bg-matte {
+  background-color: var(--neutral-color) !important;
+  color: var(--text-light);
+}
+
+.text-accent {
+  color: var(--accent-color) !important;
+}
+
+.text-primary-custom {
+  color: var(--primary-color) !important;
+}
+
+.text-light-gray {
+  color: #b0b0b0 !important;
+  text-align: justify;
+}
+
+.text-muted {
+  color: #a0aab2 !important;
+}
+
+/* Navigation System */
+.navbar {
+  background-color: var(--primary-color) !important;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  padding: 1rem 0;
+}
+
+.navbar-brand {
+  font-weight: 800;
+  color: var(--accent-color) !important;
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navbar-brand span {
+  color: var(--text-light);
+}
+
+.nav-link {
+  color: #e0e0e0 !important;
+  font-weight: 500;
+  font-size: 1.1rem;
+  margin: 0 10px;
+  position: relative;
+  transition: color var(--transition-speed);
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--accent-color) !important;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: 0;
+  left: 50%;
+  background-color: var(--accent-color);
+  transition: all var(--transition-speed);
+  transform: translateX(-50%);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* Custom Buttons */
+.btn-primary {
+  background-color: var(--accent-color);
+  border-color: var(--accent-color);
+  color: #111;
+  /* Dark text on yellow button */
+  font-weight: 700;
+  padding: 0.75rem 2rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all var(--transition-speed);
+  border-radius: 4px;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: #111;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 15px rgba(230, 197, 71, 0.2);
+}
+
+.btn-outline-primary {
+  color: var(--accent-color);
+  border-color: var(--accent-color);
+  font-weight: 700;
+  padding: 0.75rem 2rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all var(--transition-speed);
+  border-radius: 4px;
+}
+
+.btn-outline-primary:hover {
+  background-color: var(--accent-color);
+  color: #111;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 15px rgba(230, 197, 71, 0.2);
+}
+
+/* Section Pads */
+.section-padding {
+  padding: 80px 0;
+}
+
+/* Footer Section */
+.footer {
+  background-color: var(--neutral-color);
+  /* Matte Gray for footer */
+  color: #b0b0b0;
+  /* Light gray text */
+  padding: 60px 0 20px;
+  border-top: 4px solid var(--primary-color);
+}
+
+.footer h5 {
+  color: var(--accent-color);
+  margin-bottom: 20px;
+}
+
+.footer .social-icons a {
+  color: var(--text-light);
+  margin-right: 15px;
+  font-size: 1.5rem;
+  transition: color var(--transition-speed), transform var(--transition-speed);
+  display: inline-block;
+}
+
+.footer .social-icons a:hover {
+  color: var(--accent-color);
+  transform: scale(1.1);
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 20px;
+  margin-top: 40px;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+/* Hero Section Specifics */
+.hero-section {
+  min-height: 80vh;
+  /* Deep Black & Dark Green gradient */
+  background: linear-gradient(rgba(17, 17, 17, 0.75), rgba(31, 77, 58, 0.75)), url('../images/gm_motors_hero.png') center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  position: relative;
+  color: #fff;
+}
+
+.hero-title {
+  font-size: 3.5rem;
+  font-weight: 800;
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+.hero-title span {
+  color: var(--accent-color);
+}
+
+.hero-subtitle {
+  font-size: 1.25rem;
+  margin-bottom: 40px;
+  max-width: 600px;
+  opacity: 0.9;
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.delay-1 {
+  animation-delay: 0.2s;
+}
+
+.delay-2 {
+  animation-delay: 0.4s;
+}
+
+.delay-3 {
+  animation-delay: 0.6s;
+}
+
+/* Brand Badge – Brands section pills */
+.brand-badge {
+  background-color: rgba(255, 255, 255, 0.07);
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 10px 24px;
+  border-radius: 4px;
+  border: 1px solid rgba(230, 197, 71, 0.3);
+  transition: background-color 0.3s, border-color 0.3s, transform 0.2s;
+  cursor: default;
+}
+
+.brand-badge:hover {
+  background-color: rgba(230, 197, 71, 0.1);
+  border-color: var(--accent-color);
+  transform: translateY(-3px);
+}
+
+/* Product Cards */
+.product-card {
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  /* Subtle border for dark theme */
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+  height: 100%;
+  background-color: var(--secondary-color);
+  /* Olive Green */
+  color: var(--text-light);
+}
+
+.product-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.6);
+}
+
+.card-img-wrapper {
+  overflow: hidden;
+  height: 200px;
+  background-color: var(--neutral-color);
+}
+
+.card-img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+  background-color: var(--neutral-color);
+  /* Add background behind images */
+}
+
+.product-card:hover .card-img-wrapper img {
+  transform: scale(1.1);
+}
+
+.product-card .card-body {
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.product-card .card-title {
+  color: var(--text-light);
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.product-card .card-text {
+  color: #e0e0e0 !important;
+}
+
+.product-card .icon-wrapper {
+  background-color: var(--primary-color);
+  color: var(--accent-color);
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin: 0 auto 15px;
+  margin-top: -45px;
+  position: relative;
+  z-index: 10;
+  border: 4px solid var(--secondary-color);
+  /* Match card background */
+}
+
+/* Feature Icon Box */
+.feature-box {
+  background-color: var(--neutral-color);
+  /* Matte Gray */
+  color: var(--text-light);
+  padding: 30px;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  height: 100%;
+  transition: transform var(--transition-speed);
+  border-bottom: 3px solid var(--accent-color);
+}
+
+.feature-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+}
+
+.feature-icon {
+  font-size: 2.5rem;
+  color: var(--accent-color);
+  margin-bottom: 20px;
+}
+
+.feature-box p {
+  color: #e0e0e0 !important;
+}
+
+/* Form Styles */
+.form-control {
+  background-color: var(--neutral-color) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: var(--text-light) !important;
+}
+
+.form-control:focus {
+  background-color: rgba(58, 58, 58, 0.9) !important;
+  border-color: var(--accent-color) !important;
+  box-shadow: 0 0 0 0.25rem rgba(230, 197, 71, 0.25) !important;
+  color: var(--text-light) !important;
+}
+
+.form-control::placeholder {
+  color: #888 !important;
+}
+
+/* Responsive Styles */
+@media (max-width: 991px) {
+  .hero-title {
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 2rem;
+  }
+
+  .section-padding {
+    padding: 50px 0;
+  }
+}
+
+/* ──────────────────────────────────────────────
+   Floating WhatsApp Button
+────────────────────────────────────────────── */
+.whatsapp-float {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 9999;
+  background-color: #25D366;
+  color: #fff;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5);
+  text-decoration: none;
+  transition: transform 0.3s, box-shadow 0.3s;
+  animation: waBounce 2.5s infinite;
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.12);
+  box-shadow: 0 10px 28px rgba(37, 211, 102, 0.7);
+  color: #fff;
+}
+
+.wa-tooltip {
+  position: absolute;
+  right: 72px;
+  background: #111;
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  padding: 5px 12px;
+  border-radius: 4px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+
+.whatsapp-float:hover .wa-tooltip {
+  opacity: 1;
+}
+
+@keyframes waBounce {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+
+/* ──────────────────────────────────────────────
+   Testimonials
+────────────────────────────────────────────── */
+.testimonial-card {
+  background-color: var(--bg-color);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 8px;
+  padding: 28px;
+  height: 100%;
+  border-left: 4px solid var(--accent-color);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 28px rgba(0,0,0,0.45);
+}
+
+.stars {
+  color: var(--accent-color);
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+}
+
+.testimonial-text {
+  color: #d0d0d0;
+  font-style: italic;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.author-avatar {
+  background-color: var(--primary-color);
+  color: var(--accent-color);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+/* ──────────────────────────────────────────────
+   Maintenance Tip Cards
+────────────────────────────────────────────── */
+.tip-card {
+  background-color: var(--neutral-color);
+  border-radius: 8px;
+  padding: 28px 22px;
+  text-align: center;
+  height: 100%;
+  border-bottom: 3px solid var(--accent-color);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.tip-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 28px rgba(0,0,0,0.45);
+}
+
+.tip-icon {
+  display: block;
+  font-size: 2.2rem;
+  color: var(--accent-color);
+  margin-bottom: 16px;
+}
+
+.tip-card h5 {
+  color: var(--text-light);
+  margin-bottom: 10px;
+}
+
+.tip-card p {
+  color: #c0c0c0;
+  font-size: 0.93rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ──────────────────────────────────────────────
+   Product Filter Buttons
+────────────────────────────────────────────── */
+.filter-btn {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.3);
+  color: #e0e0e0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  padding: 7px 18px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background-color 0.25s, border-color 0.25s, color 0.25s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background-color: var(--accent-color);
+  border-color: var(--accent-color);
+  color: #111;
+}
+
+/* ──────────────────────────────────────────────
+   Stock Availability Badges
+────────────────────────────────────────────── */
+.stock-badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 4px 12px;
+  border-radius: 12px;
+  text-transform: uppercase;
+}
+
+.stock-badge.in-stock {
+  background-color: rgba(34, 197, 94, 0.15);
+  color: #4ade80;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.stock-badge.contact {
+  background-color: rgba(230, 197, 71, 0.12);
+  color: var(--accent-color);
+  border: 1px solid rgba(230, 197, 71, 0.3);
+}
+
+/* ──────────────────────────────────────────────
+   Google Reviews CTA
+────────────────────────────────────────────── */
+.google-review-cta {
+  background-color: var(--bg-color);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 12px;
+  padding: 48px 36px;
+  border-top: 4px solid var(--accent-color);
+}
+
+.google-stars {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.g-star {
+  font-size: 2rem;
+  color: #FBBC05;
+  line-height: 1;
+}
