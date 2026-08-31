@@ -25,28 +25,10 @@ document.addEventListener("DOMContentLoaded", function () {
     }, { passive: true });
   }
 
-  // ─── Navbar Shrink ───
-  const navbar = document.querySelector('.navbar');
-  if (navbar) {
-    const handleNavScroll = () => {
-      navbar.classList.toggle('scrolled', window.scrollY > 60);
-    };
-    window.addEventListener('scroll', handleNavScroll, { passive: true });
-    handleNavScroll();
-  }
+  // Navbar removed
 
-  // ─── Active Nav Link ───
-  const navLinks = document.querySelectorAll('.nav-link');
+  // ─── Active Sidebar Link ───
   const currentPage = window.location.pathname.split('/').pop() || 'index.html';
-  navLinks.forEach(link => {
-    const href = link.getAttribute('href');
-    if (href && (currentPage === href || (currentPage === '' && href === 'index.html'))) {
-      navLinks.forEach(l => l.classList.remove('active'));
-      link.classList.add('active');
-    }
-  });
-
-  // Also set sidebar active link
   const sidebarLinks = document.querySelectorAll('.sidebar-nav a');
   sidebarLinks.forEach(link => {
     const href = link.getAttribute('href');
@@ -57,9 +39,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // ─── Sidebar — Auto Open/Close on Hover ───
   const sidebar = document.querySelector('.sidebar');
-  const sidebarTrigger = document.querySelector('.sidebar-trigger');
 
-  if (sidebar && sidebarTrigger) {
+  if (sidebar) {
     let closeTimeout;
 
     const openSidebar = () => {
@@ -73,10 +54,8 @@ document.addEventListener("DOMContentLoaded", function () {
       }, 300); // slight delay to prevent flicker
     };
 
-    sidebarTrigger.addEventListener('mouseenter', openSidebar);
     sidebar.addEventListener('mouseenter', openSidebar);
     sidebar.addEventListener('mouseleave', closeSidebar);
-    sidebarTrigger.addEventListener('mouseleave', closeSidebar);
 
     // Close on escape key
     document.addEventListener('keydown', (e) => {
