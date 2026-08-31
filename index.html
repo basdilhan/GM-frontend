@@ -39,6 +39,46 @@
 
 <body>
 
+  <!-- Top Progress Bar -->
+  <div class="progress-bar-top"></div>
+
+  <!-- Page Transition Overlay -->
+  <div class="page-transition"></div>
+
+  <!-- Sidebar Trigger -->
+  <div class="sidebar-trigger"></div>
+  
+  <!-- Sidebar Edge Glow -->
+  <div class="sidebar-edge-glow"></div>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <img src="images/GM.png" alt="GM Motors">
+      <h4><span>GM</span> Motors</h4>
+    </div>
+    <div class="sidebar-nav">
+      <div class="sidebar-section-title">Menu</div>
+      <a href="index.html" class="active"><i class="fas fa-home"></i> Home</a>
+      <a href="products.html"><i class="fas fa-box-open"></i> Products</a>
+      <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+      <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+    </div>
+    <div class="sidebar-footer">
+      <div class="sidebar-social">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://wa.me/94775699694" target="_blank"><i class="fab fa-whatsapp"></i></a>
+      </div>
+      <p>&copy; 2026 GM Motors</p>
+    </div>
+  </div>
+
+  <!-- Page Loader -->
+  <div class="page-loader">
+    <img src="images/GM.png" alt="Loading..." class="loader-logo">
+    <div class="loader-bar"></div>
+  </div>
+
   <!-- Navigation -->
   <nav class="navbar navbar-expand-lg sticky-top">
     <div class="container">
@@ -73,32 +113,70 @@
 
   <!-- Hero Section -->
   <header class="hero-section">
+    <!-- Particles -->
+    <div class="particles-container">
+      <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+      <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+      <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+      <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    </div>
     <div class="container">
       <div class="row">
-        <div class="col-lg-8 fade-in-up">
-          <img src="images/GM.png" alt="GM Motors" class="mb-4"
-            style="max-height: 100px; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.9)); max-width: 250px; object-fit: contain;">
-          <h1 class="hero-title">Quality Tractor <span>Spare Parts</span> &amp; Machinery Components</h1>
-          <p class="hero-subtitle delay-1">Your trusted Sri Lankan partner for hand tractor spare parts, original Japan
+        <div class="col-lg-8">
+          <img src="images/GM.png" alt="GM Motors" class="mb-4 hero-logo fade-in-up"
+            style="max-height: 100px; max-width: 250px; object-fit: contain;">
+          <h1 class="hero-title fade-in-up">Quality Tractor <span>Spare Parts</span> &amp; Machinery Components</h1>
+          <p class="hero-subtitle fade-in-up delay-1">Your trusted Sri Lankan partner for hand tractor spare parts, original Japan
             &amp; Vietnam products –
             bearings (NTN, NSK, FBJ), NPR ring sets, KUBOTA parts, tractor models RK80 · K75 · ER50 · ER65, drive belts,
             original stainless steel bolts &amp; nuts, and all agricultural machinery components. Serving farmers &amp;
             mechanics since 1997.</p>
-          <div class="d-flex flex-wrap gap-3 delay-2 fade-in-up">
+          <div class="typing-wrapper fade-in-up delay-1 mb-4">
+            <span class="typing-label">We supply:</span>
+            <span class="typing-text" data-words="NTN Bearings, KUBOTA Parts, Drive Belts, Stainless Fasteners, Agri Machinery"></span>
+          </div>
+          <div class="d-flex flex-wrap gap-3 fade-in-up delay-2">
             <a href="products.html" class="btn btn-primary">View Products</a>
             <a href="contact.html" class="btn btn-outline-primary">Contact Us</a>
           </div>
         </div>
       </div>
     </div>
+    <!-- Scroll Indicator -->
+    <div class="scroll-indicator">
+      <span>Scroll</span>
+      <i class="fas fa-chevron-down"></i>
+    </div>
   </header>
+
+  <!-- Stats Bar -->
+  <section class="stats-bar">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-3 col-4 stat-item">
+          <div class="stat-value" data-counter="27" data-suffix="+">0</div>
+          <div class="stat-label">Years of Trust</div>
+        </div>
+        <div class="col-auto d-flex"><div class="stat-divider"></div></div>
+        <div class="col-md-3 col-4 stat-item">
+          <div class="stat-value" data-counter="1500" data-suffix="+">0</div>
+          <div class="stat-label">Parts in Stock</div>
+        </div>
+        <div class="col-auto d-flex"><div class="stat-divider"></div></div>
+        <div class="col-md-3 col-4 stat-item">
+          <div class="stat-value" data-counter="6" data-suffix="+">0</div>
+          <div class="stat-label">Global Brands</div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- Value Proposition Section -->
   <section class="section-padding">
     <div class="container">
       <div class="row text-center mb-5">
-        <div class="col-12">
-          <h2 class="mb-3" style="color: var(--accent-color);">Why Choose GM Motors?</h2>
+        <div class="col-12 reveal">
+          <h2 class="mb-3 text-gradient section-title">Why Choose GM Motors?</h2>
           <p class="text-muted mx-auto" style="max-width: 600px;">Trusted by farmers and mechanics across Sri Lanka. We
             stock only genuine, durable parts to keep your agricultural machinery running.</p>
         </div>
@@ -133,10 +211,12 @@
     </div>
   </section>
 
+  <hr class="section-divider">
+
   <!-- Brands Section -->
-  <section class="py-4" style="background-color: var(--primary-color);">
+  <section class="brands-section">
     <div class="container text-center">
-      <h5 class="mb-3" style="color: var(--accent-color); letter-spacing:2px; text-transform:uppercase;">Our Top Brands
+      <h5 class="mb-3" style="color: var(--accent); letter-spacing:2px; text-transform:uppercase;">Our Top Brands
       </h5>
       <div class="d-flex flex-wrap justify-content-center gap-4 align-items-center">
         <div class="brand-badge">NTN</div>
@@ -149,12 +229,13 @@
     </div>
   </section>
 
+  <hr class="section-divider">
 
   <!-- Google Reviews CTA Section -->
-  <section class="section-padding" style="background-color: var(--neutral-color);">
+  <section class="section-padding reviews-section">
     <div class="container">
       <div class="row align-items-center justify-content-center text-center">
-        <div class="col-lg-8">
+        <div class="col-lg-8 reveal">
           <div class="google-review-cta">
             <div class="g-logo mb-3">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="52" height="52">
@@ -164,7 +245,7 @@
                 <path fill="#34A853" d="M24 48c6.2 0 11.4-2 15.2-5.5l-7.5-5.8C29.6 38.5 27 39.5 24 39.5c-6.4 0-11.8-4.1-13.6-9.9l-7.8 6C6.6 42.5 14.6 48 24 48z"/>
               </svg>
             </div>
-            <h2 class="mb-1" style="color: var(--accent-color);">Customer Reviews</h2>
+            <h2 class="mb-1 text-gradient">Customer Reviews</h2>
             <p class="text-muted mb-3">Trusted by farmers &amp; mechanics across Sri Lanka since 1997.<br>
               See what our real customers say on Google.</p>
             <div class="google-stars mb-2">
@@ -185,14 +266,14 @@
     </div>
   </section>
 
-
+  <hr class="section-divider">
 
   <!-- Service Tips Section -->
   <section class="section-padding">
     <div class="container">
       <div class="row text-center mb-5">
-        <div class="col-12">
-          <h2 class="mb-2" style="color: var(--accent-color);">Maintenance Tips</h2>
+        <div class="col-12 reveal">
+          <h2 class="mb-2 text-gradient section-title">Maintenance Tips</h2>
           <p class="text-muted mx-auto" style="max-width:560px;">Keep your tractor running longer with these expert tips
             from GM Motors.</p>
         </div>
@@ -238,63 +319,57 @@
     <div class="container">
       <div class="row g-4">
         <div class="col-lg-4 col-md-6">
-          <h5 class="d-flex align-items-center gap-2">
+          <div class="footer-brand">
             <img src="images/GM.png" alt="GM Motors" height="30" style="object-fit:contain; max-width:80px;">
-            GM Motors
-          </h5>
+            <h5 class="mb-0">GM Motors</h5>
+          </div>
           <p>Your trusted Sri Lankan supplier for hand tractor spare parts, original Japan bearings, belts, bolts and
             heavy-duty agricultural machinery components.</p>
-          <p class="mb-0" style="color: var(--accent-color);"><strong>Email:</strong> <a
-              href="mailto:samudu104@gmail.com" class="text-light text-decoration-none">samudu104@gmail.com</a></p>
+          <p class="mb-0"><strong style="color: var(--accent);">Email:</strong> <a
+              href="mailto:samudu104@gmail.com">samudu104@gmail.com</a></p>
           <div class="social-icons mt-3">
-            <a href="#"><i class="fab fa-facebook"></i></a>
-            <a href="#"><i class="fab fa-whatsapp"></i></a>
-            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://wa.me/94775699694" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
           </div>
         </div>
         <div class="col-lg-2 col-md-6">
           <h5>Quick Links</h5>
           <ul class="list-unstyled">
-            <li class="mb-2"><a href="index.html" class="text-light text-decoration-none">Home</a></li>
-            <li class="mb-2"><a href="products.html" class="text-light text-decoration-none">Products</a></li>
-            <li class="mb-2"><a href="about.html" class="text-light text-decoration-none">About Us</a></li>
-            <li class="mb-2"><a href="contact.html" class="text-light text-decoration-none">Contact</a></li>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
           </ul>
         </div>
         <div class="col-lg-3 col-md-6">
           <h5>Our Products</h5>
           <ul class="list-unstyled">
-            <li class="mb-2"><a href="products.html" class="text-light text-decoration-none">Bearings (NTN, NSK)</a>
-            </li>
-            <li class="mb-2"><a href="products.html" class="text-light text-decoration-none">Drive Belts</a></li>
-            <li class="mb-2"><a href="products.html" class="text-light text-decoration-none">Bolts &amp; Nuts</a></li>
-            <li class="mb-2"><a href="products.html" class="text-light text-decoration-none">Hand Tractor Parts</a></li>
-            <li class="mb-2"><a href="products.html" class="text-light text-decoration-none">Agri Machinery Parts</a>
-            </li>
+            <li><a href="products.html">Bearings (NTN, NSK)</a></li>
+            <li><a href="products.html">Drive Belts</a></li>
+            <li><a href="products.html">Bolts &amp; Nuts</a></li>
+            <li><a href="products.html">Hand Tractor Parts</a></li>
+            <li><a href="products.html">Agri Machinery Parts</a></li>
           </ul>
         </div>
         <div class="col-lg-3 col-md-6">
           <h5>Contact Info</h5>
-          <ul class="list-unstyled">
-            <li class="mb-2 d-flex gap-2">
-              <i class="fas fa-map-marker-alt mt-1" style="color: var(--accent-color);"></i>
-              <a href="https://maps.app.goo.gl/N1KxEUKqQTb4CfQ67" target="_blank"
-                class="text-light text-decoration-none">View Our Location on Google Maps</a>
-            </li>
-            <li class="mb-2 d-flex gap-2">
-              <i class="fas fa-phone mt-1" style="color: var(--accent-color);"></i>
-              <a href="tel:0775699694" class="text-light text-decoration-none">0775699694</a>
-            </li>
-            <li class="mb-2 d-flex gap-2">
-              <i class="fab fa-whatsapp mt-1" style="color: var(--accent-color);"></i>
-              <a href="https://wa.me/94775699694" target="_blank" class="text-light text-decoration-none">0775699694
-                (WhatsApp)</a>
-            </li>
-            <li class="mb-2 d-flex gap-2">
-              <i class="fas fa-clock mt-1" style="color: var(--accent-color);"></i>
-              <span>8:00 AM – 6:30 PM</span>
-            </li>
-          </ul>
+          <div class="contact-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <a href="https://maps.app.goo.gl/N1KxEUKqQTb4CfQ67" target="_blank">View Our Location on Google Maps</a>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-phone"></i>
+            <a href="tel:0775699694">0775699694</a>
+          </div>
+          <div class="contact-item">
+            <i class="fab fa-whatsapp"></i>
+            <a href="https://wa.me/94775699694" target="_blank">0775699694 (WhatsApp)</a>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-clock"></i>
+            <span>8:00 AM – 6:30 PM</span>
+          </div>
         </div>
       </div>
       <div class="row footer-bottom">
@@ -314,6 +389,17 @@
     <i class="fab fa-whatsapp"></i>
     <span class="wa-tooltip">Chat on WhatsApp</span>
   </a>
+
+  <!-- Back to Top Button -->
+  <a href="#" class="back-to-top" aria-label="Back to Top">
+    <i class="fas fa-chevron-up"></i>
+  </a>
+
+  <!-- Lightbox Overlay -->
+  <div class="lightbox-overlay">
+    <button class="lightbox-close"><i class="fas fa-times"></i></button>
+    <img src="" alt="Zoomed Image">
+  </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/script.js"></script>

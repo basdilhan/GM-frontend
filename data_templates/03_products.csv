@@ -1,0 +1,7 @@
+name,brand,category,subtype,unit,quantity,cost_price_lkr,sell_price_lkr,low_stock_alert,compatible_tractors,notes
+6205 Bearing,NTN,Bearings,6205,pcs,25,350,550,5,"RK 80, K75, ER50",commonly used
+6206 Bearing,NSK,Bearings,6206,pcs,15,450,700,5,"ER65, Kubota 105",
+6300 Bearing,FBJ,Bearings,6300,pcs,10,380,600,5,"RK 80",
+Oil Seal 30x60x12,Standard,Oil Seals,30x60x12,pcs,40,80,150,10,"RK 80, ER50",
+Oil Seal 35x72x14,Standard,Oil Seals,35x72x14,pcs,20,120,200,10,"K75",
+A-Belt 40,Bando,Belts,A-40,pcs,10,600,950,3,Landmaster,

@@ -1,0 +1,6 @@
+product_name,part_type,inner_diameter_mm,outer_diameter_mm,width_mm,standard_code,manufacturer
+6205 Bearing,bearing,25,52,15,6205,NTN
+6206 Bearing,bearing,30,62,16,6206,NSK
+6300 Bearing,bearing,10,35,11,6300,FBJ
+Oil Seal 30x60x12,oil_seal,30,60,12,,Standard
+Oil Seal 35x72x14,oil_seal,35,72,14,,Standard
