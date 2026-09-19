@@ -4,23 +4,58 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact Us | GM Motors</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
-    rel="stylesheet">
+  <title>Contact &amp; Location | GM Motors – Hikkaduwa, Sri Lanka</title>
+  <meta name="description"
+    content="Contact GM Motors at Fourway Junction, Hikkaluwa East, Hikkaduwa. Phone: 0775699694. Inquire about hand tractor spare parts, bearings, belts, and hardware via WhatsApp or phone.">
+  <link rel="canonical" href="https://gmmotors04.netlify.app/contact.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="css/style.css">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://gmmotors04.netlify.app/contact.html">
+  <meta property="og:title" content="Contact &amp; Location | GM Motors – Hikkaduwa">
+  <meta property="og:description" content="Shop location at Fourway Junction, Hikkaluwa East. Call 0775699694 or WhatsApp for hand tractor spare parts and price inquiries.">
+  <meta property="og:image" content="https://gmmotors04.netlify.app/images/GM_motors.png">
+
+  <!-- Schema.org LocalBusiness with Exact Verified Map and Geo -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
+    "@type": "AutoPartsStore",
     "name": "GM Motors",
+    "image": "https://gmmotors04.netlify.app/images/GM.png",
+    "url": "https://gmmotors04.netlify.app/contact.html",
     "telephone": "+94775699694",
     "email": "samudu104@gmail.com",
-    "openingHours": "Mo-Su 08:00-18:30",
-    "foundingDate": "1997"
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Fourway Junction, Hikkaluwa East",
+      "addressLocality": "Hikkaduwa",
+      "addressRegion": "Southern Province",
+      "addressCountry": "LK"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 6.1414084,
+      "longitude": 80.1355102
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+        "opens": "08:00",
+        "closes": "18:30"
+      }
+    ],
+    "hasMap": "https://maps.app.goo.gl/N1KxEUKqQTb4CfQ67"
   }
   </script>
+
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="images/GM.png">
 </head>
@@ -28,144 +63,213 @@
 <body>
 
   <!-- Top Progress Bar -->
-  <div class="progress-bar-top"></div>
+  <div class="progress-bar-top" aria-hidden="true"></div>
 
-  <!-- Page Transition Overlay -->
-  <div class="page-transition"></div>
+  <!-- Mobile Top Header -->
+  <header class="mobile-top-header">
+    <a href="index.html" class="mobile-brand" aria-label="GM Motors Homepage">
+      <img src="images/GM.png" alt="GM Motors Logo">
+      <div class="mobile-brand-text">
+        <h1><span>GM</span> Motors</h1>
+        <p class="mobile-brand-sub">Contact &amp; Location</p>
+      </div>
+    </a>
+    <div class="mobile-header-right">
+      <div class="mobile-status-pill">
+        <span class="shop-status-text"><span class="mobile-status-dot"></span> Open 8am-6:30pm</span>
+      </div>
+      <button type="button" class="mobile-menu-btn" id="mobileMenuToggle" aria-label="Open navigation menu">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </header>
 
-  <!-- Sidebar -->
-  <div class="sidebar">
+  <!-- Mobile Offcanvas Drawer -->
+  <div class="mobile-drawer-backdrop" id="mobileDrawerBackdrop" aria-hidden="true"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+    <div class="mobile-drawer-header">
+      <div class="d-flex align-items-center gap-2">
+        <img src="images/GM.png" alt="GM Motors" height="32">
+        <h5 class="mb-0 text-white fw-bold"><span>GM</span> Motors</h5>
+      </div>
+      <button type="button" class="mobile-drawer-close" id="mobileDrawerClose" aria-label="Close menu">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <nav class="mobile-drawer-nav">
+      <a href="index.html"><i class="fas fa-home"></i> <span>Home</span></a>
+      <a href="products.html"><i class="fas fa-box-open"></i> <span>Products &amp; Parts</span></a>
+      <a href="about.html"><i class="fas fa-info-circle"></i> <span>About Us</span></a>
+      <a href="contact.html" class="active"><i class="fas fa-map-marker-alt"></i> <span>Contact &amp; Location</span></a>
+    </nav>
+    <div class="mobile-drawer-quick">
+      <h6>Direct Shop Actions</h6>
+      <div class="mobile-drawer-actions">
+        <a href="tel:+94775699694" class="btn btn-primary"><i class="fas fa-phone-alt"></i> Call 0775699694</a>
+        <a href="https://wa.me/94775699694?text=Hello%20GM%20Motors%2C%20I%20would%20like%20to%20inquire%20about%20spare%20parts" target="_blank" rel="noopener" class="btn btn-inquire-wa"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
+        <a href="https://maps.app.goo.gl/N1KxEUKqQTb4CfQ67" target="_blank" rel="noopener" class="btn btn-outline-primary"><i class="fas fa-location-arrow"></i> Directions to Shop</a>
+      </div>
+    </div>
+    <div class="mobile-drawer-location">
+      <p class="mb-1 text-white fw-bold"><i class="fas fa-store me-1 text-warning"></i> Fourway Junction, Hikkaluwa East</p>
+      <p class="mb-0">Hikkaduwa, Southern Province, Sri Lanka<br>Open Daily: 8:00 AM &ndash; 6:30 PM</p>
+    </div>
+  </aside>
+
+  <!-- Desktop Permanent Mini-Sidebar -->
+  <aside class="sidebar" aria-label="Desktop Navigation">
     <div class="sidebar-header">
-      <img src="images/GM.png" alt="GM Motors">
+      <img src="images/GM.png" alt="GM Motors Logo">
       <h4><span>GM</span> Motors</h4>
     </div>
     <div class="sidebar-nav">
-      <div class="sidebar-section-title">Menu</div>
-      <a href="index.html"><i class="fas fa-home"></i> <span>Home</span></a>
-      <a href="products.html"><i class="fas fa-box-open"></i> <span>Products</span></a>
-      <a href="about.html"><i class="fas fa-info-circle"></i> <span>About</span></a>
-      <a href="contact.html" class="active"><i class="fas fa-envelope"></i> <span>Contact</span></a>
+      <div class="sidebar-section-title">Navigation</div>
+      <a href="index.html" title="Home"><i class="fas fa-home"></i> <span>Home</span></a>
+      <a href="products.html" title="Products"><i class="fas fa-box-open"></i> <span>Products</span></a>
+      <a href="about.html" title="About Us"><i class="fas fa-info-circle"></i> <span>About Us</span></a>
+      <a href="contact.html" class="active" title="Contact"><i class="fas fa-envelope"></i> <span>Contact</span></a>
     </div>
     <div class="sidebar-footer">
       <div class="sidebar-social">
-        <a href="#"><i class="fab fa-facebook-f"></i></a>
-        <a href="https://wa.me/94775699694" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        <a href="https://wa.me/94775699694" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        <a href="https://maps.app.goo.gl/N1KxEUKqQTb4CfQ67" target="_blank" rel="noopener" aria-label="Google Maps"><i class="fas fa-map-marker-alt"></i></a>
       </div>
       <p>&copy; 2026 GM Motors</p>
     </div>
-  </div>
+  </aside>
 
   <!-- Page Loader -->
-  <div class="page-loader">
+  <div class="page-loader" aria-hidden="true">
     <img src="images/GM.png" alt="Loading..." class="loader-logo">
     <div class="loader-bar"></div>
   </div>
 
-
-
   <!-- Page Header -->
   <header class="page-header" style="background: url('images/sl_belts.png') center/cover no-repeat;">
-    <div class="container fade-in-up">
+    <div class="container">
       <div class="breadcrumb-line">
         <a href="index.html">Home</a>
         <div class="breadcrumb-dot"></div>
-        <span>Contact</span>
+        <span>Contact &amp; Location</span>
       </div>
-      <h1>Contact <span class="text-gradient">Us</span></h1>
-      <p class="lead mb-0">Get in touch for quotes, orders, and technical advice.</p>
+      <h1>Contact &amp; <span class="text-gradient">Shop Location</span></h1>
+      <p class="lead mb-0">Visit our shop at Fourway Junction, Hikkaluwa East or inquire directly on WhatsApp for parts availability.</p>
     </div>
   </header>
 
   <!-- Contact Section -->
   <section class="section-padding">
     <div class="container">
-      <div class="row g-5">
+      <div class="row g-4 g-lg-5">
 
-        <!-- Contact Details -->
-        <div class="col-lg-5 reveal-left">
-          <h2 class="mb-4 text-gradient">Reach Out To Us</h2>
-          <p class="text-muted mb-4">Whether you need a specific bearing for an older hand tractor or bulk
-            bolts for a workshop, we're here to help.</p>
+        <!-- Verified Contact Details -->
+        <div class="col-lg-5">
+          <h2 class="mb-3 text-gradient">Visit or Contact Us</h2>
+          <p class="text-secondary mb-4">Whether you need to match a bearing by dimensions, order tractor parts, or check current stock, we are ready to assist you.</p>
 
+          <!-- Exact Physical Address Card -->
           <div class="contact-info-card">
             <div class="contact-icon" style="background-color: var(--primary); color: #fff;">
               <i class="fas fa-map-marker-alt"></i>
             </div>
             <div>
-              <h5 class="mb-1 fw-bold" style="font-size: 1rem;">Shop Location</h5>
-              <a href="https://maps.app.goo.gl/N1KxEUKqQTb4CfQ67" target="_blank"
-                class="text-muted text-decoration-none" style="font-size: 0.9rem;">
-                View GM Motors on Google Maps <i class="fas fa-external-link-alt fa-xs"></i>
+              <h5 class="mb-1 fw-bold text-white">Physical Shop Address</h5>
+              <p class="mb-1 text-secondary" style="font-size: 0.92rem; line-height: 1.5;">
+                <strong>GM Motors</strong><br>
+                Fourway Junction, Hikkaluwa East,<br>
+                Hikkaduwa, Southern Province, Sri Lanka.
+              </p>
+              <a href="https://maps.app.goo.gl/N1KxEUKqQTb4CfQ67" target="_blank" rel="noopener"
+                class="btn btn-sm btn-outline-primary mt-1">
+                <i class="fas fa-location-arrow me-1"></i> Open Google Maps Directions
               </a>
             </div>
           </div>
 
+          <!-- Phone Card -->
           <div class="contact-info-card">
             <div class="contact-icon" style="background-color: var(--primary); color: #fff;">
               <i class="fas fa-phone-alt"></i>
             </div>
             <div>
-              <h5 class="mb-1 fw-bold" style="font-size: 1rem;">Phone Number</h5>
-              <p class="mb-0 text-muted" style="font-size: 0.9rem;">
-                <a href="tel:0775699694" class="text-muted text-decoration-none">0775699694</a>
-                <br><span class="badge" style="background-color: var(--accent); color: #111; font-size: 0.7rem;">8:00 AM – 6:30 PM</span>
+              <h5 class="mb-1 fw-bold text-white">Phone Support</h5>
+              <p class="mb-1 text-secondary" style="font-size: 0.95rem;">
+                <a href="tel:+94775699694" class="text-white text-decoration-none fw-bold">0775699694</a>
+                <span class="text-muted small ms-1">(Local) / +94 77 569 9694</span>
               </p>
+              <span class="badge" style="background-color: var(--accent); color: #111; font-size: 0.72rem;">
+                <i class="fas fa-clock me-1"></i> Open Daily: 8:00 AM &ndash; 6:30 PM
+              </span>
             </div>
           </div>
 
+          <!-- WhatsApp Card -->
           <div class="contact-info-card">
             <div class="contact-icon" style="background: linear-gradient(135deg, #25D366, #128C7E); color: #fff;">
               <i class="fab fa-whatsapp"></i>
             </div>
             <div>
-              <h5 class="mb-1 fw-bold" style="font-size: 1rem;">WhatsApp Orders</h5>
-              <p class="mb-0 text-muted" style="font-size: 0.9rem;">
-                <a href="https://wa.me/94775699694" target="_blank"
-                  class="text-muted text-decoration-none">0775699694</a>
-                <br>Send us photos of the parts you need!
+              <h5 class="mb-1 fw-bold text-white">WhatsApp Orders &amp; Inquiries</h5>
+              <p class="mb-1 text-secondary" style="font-size: 0.95rem;">
+                <a href="https://wa.me/94775699694" target="_blank" rel="noopener"
+                  class="text-white text-decoration-none fw-bold">0775699694</a>
               </p>
+              <p class="mb-2 text-muted small">Send part codes, bearing numbers, or sample photos directly.</p>
+              <button type="button" class="btn btn-sm btn-inquire-wa" id="photoInquiryBtn">
+                <i class="fab fa-whatsapp me-1"></i> Send Part Photo on WhatsApp
+              </button>
             </div>
           </div>
 
+          <!-- Email Card -->
           <div class="contact-info-card">
             <div class="contact-icon" style="background-color: var(--primary); color: #fff;">
               <i class="fas fa-envelope"></i>
             </div>
             <div>
-              <h5 class="mb-1 fw-bold" style="font-size: 1rem;">Email</h5>
-              <a href="mailto:samudu104@gmail.com"
-                class="text-muted text-decoration-none" style="font-size: 0.9rem;">samudu104@gmail.com</a>
+              <h5 class="mb-1 fw-bold text-white">Email Address</h5>
+              <a href="mailto:samudu104@gmail.com" class="text-secondary text-decoration-none" style="font-size: 0.92rem;">
+                samudu104@gmail.com
+              </a>
             </div>
           </div>
         </div>
 
-        <!-- Contact Form -->
-        <div class="col-lg-7 reveal-right">
+        <!-- Streamlined WhatsApp Inquiry Form -->
+        <div class="col-lg-7">
           <div class="contact-form-card">
-            <h3 class="mb-4">Send Us a Message</h3>
+            <h3 class="mb-2 text-white fw-bold">Prepare an Inquiry</h3>
+            <p class="text-secondary small mb-4">Fill in the part details below. Clicking the button opens WhatsApp with a ready-to-send message containing your requested parts.</p>
+
             <form id="contactForm">
               <div class="row g-3">
                 <div class="col-md-6">
-                  <label for="name" class="form-label">Your Name</label>
-                  <input type="text" class="form-control" id="name" required placeholder="John Doe">
+                  <label for="name" class="form-label">Your Name <span class="text-muted fw-normal">(Optional)</span></label>
+                  <input type="text" class="form-control" id="name" placeholder="e.g. Sunil Perera" autocomplete="name">
                 </div>
                 <div class="col-md-6">
-                  <label for="phone" class="form-label">Phone / WhatsApp</label>
-                  <input type="tel" class="form-control" id="phone" required placeholder="07X XXX XXXX">
+                  <label for="phone" class="form-label">Phone / WhatsApp Number <span class="text-muted fw-normal">(Optional)</span></label>
+                  <input type="tel" class="form-control" id="phone" placeholder="07X XXX XXXX" autocomplete="tel">
                 </div>
                 <div class="col-12">
-                  <label for="subject" class="form-label">Subject (Part/Machine)</label>
+                  <label for="subject" class="form-label">Part Name, Code, or Tractor Model <span class="text-warning">*</span></label>
                   <input type="text" class="form-control" id="subject" required
-                    placeholder="e.g. Bearings for Hand Tractor">
+                    placeholder="e.g. 6205 Bearing, A-40 Belt, RK 80 Clutch Cable">
                 </div>
                 <div class="col-12">
-                  <label for="message" class="form-label">Message</label>
-                  <textarea class="form-control" id="message" rows="4" required
-                    placeholder="Describe the part you need..."></textarea>
+                  <label for="message" class="form-label">Details / Dimensions / Quantity Needed</label>
+                  <textarea class="form-control" id="message" rows="4"
+                    placeholder="Describe the part, inner/outer measurements if known, or tractor model (e.g. K75, ER50)..."></textarea>
                 </div>
-                <div class="col-12 mt-4">
-                  <button type="submit" class="btn btn-primary w-100 py-3">
-                    <i class="fab fa-whatsapp me-2"></i>Send via WhatsApp
+                <div class="col-12">
+                  <div class="p-2 rounded mb-2" style="background: rgba(37, 211, 102, 0.08); border: 1px solid rgba(37, 211, 102, 0.2);">
+                    <small class="text-secondary d-flex align-items-center gap-2">
+                      <i class="fab fa-whatsapp text-success fa-lg"></i>
+                      <span><strong>Note:</strong> Clicking below opens WhatsApp with this message prepared. You can also attach a photo of your part once inside the chat.</span>
+                    </small>
+                  </div>
+                  <button type="submit" class="btn btn-inquire-wa w-100 py-3 font-weight-bold" style="font-size: 1rem;">
+                    <i class="fab fa-whatsapp fa-lg me-2"></i>Inquire via WhatsApp
                   </button>
                 </div>
               </div>
@@ -175,19 +279,36 @@
 
       </div>
 
-      <!-- Google Maps Embed -->
-      <div class="row mt-5 reveal">
+      <!-- Verified Google Maps Location Section -->
+      <div class="row mt-5">
         <div class="col-12">
-          <div class="map-container">
+          <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+            <div>
+              <h3 class="text-white fw-bold mb-1"><i class="fas fa-map-marked-alt text-warning me-2"></i>Shop Map Location</h3>
+              <p class="text-muted small mb-0">Located at Fourway Junction, Hikkaluwa East, Hikkaduwa.</p>
+            </div>
+            <a href="https://maps.app.goo.gl/N1KxEUKqQTb4CfQ67" target="_blank" rel="noopener"
+              class="btn btn-outline-primary">
+              <i class="fas fa-external-link-alt me-1"></i> Open Full View on Google Maps
+            </a>
+          </div>
+
+          <div class="map-container" style="height: 380px; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--glass-border);">
+            <!-- Exact Google Maps Embed coordinates for GM Motors Hikkaduwa: 6.1414084, 80.1355102 -->
             <iframe
-              src="https://maps.google.com/maps?q=GM+Motors+Sri+Lanka&t=&z=14&ie=UTF8&iwloc=&output=embed"
+              src="https://maps.google.com/maps?q=6.1414084,80.1355102+(GM+Motors)&amp;t=&amp;z=16&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"
+              title="GM Motors Location Map – Fourway Junction, Hikkaluwa East, Hikkaduwa"
               width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy">
             </iframe>
           </div>
+
           <div class="text-center mt-3">
-            <a href="https://maps.app.goo.gl/N1KxEUKqQTb4CfQ67" target="_blank"
-              class="btn btn-sm btn-outline-primary">
-              <i class="fas fa-map-marked-alt me-1"></i> Open Exact Location in Google Maps
+            <p class="text-secondary small mb-2">
+              <i class="fas fa-info-circle text-warning me-1"></i> Conveniently accessible on the main road at Fourway Junction, Hikkaluwa East with parking space for vehicles and agricultural tractors.
+            </p>
+            <a href="https://maps.app.goo.gl/N1KxEUKqQTb4CfQ67" target="_blank" rel="noopener"
+              class="btn btn-primary px-4 py-2">
+              <i class="fas fa-location-arrow me-2"></i>Start GPS Navigation to GM Motors
             </a>
           </div>
         </div>
@@ -201,74 +322,88 @@
       <div class="row g-4">
         <div class="col-lg-4 col-md-6">
           <div class="footer-brand">
-            <img src="images/GM.png" alt="GM Motors" height="30" style="object-fit:contain; max-width:80px;">
+            <img src="images/GM.png" alt="GM Motors" height="32" style="object-fit:contain;">
             <h5 class="mb-0">GM Motors</h5>
           </div>
-          <p>Your trusted Sri Lankan supplier for hand tractor spare parts, original Japan bearings, belts,
-            bolts and agricultural machinery components.</p>
-          <p><strong style="color: var(--accent);">Email:</strong> <a
-              href="mailto:samudu104@gmail.com">samudu104@gmail.com</a></p>
-          <div class="social-icons mt-3">
-            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-            <a href="https://wa.me/94775699694" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-          </div>
+          <p>Tractor Spare Parts &bull; Fourway Junction, Hikkaluwa East, Hikkaduwa.<br>Original Japanese bearings, heavy-duty belts, stainless bolts, and walking tractor parts since 1997.</p>
+          <p class="mb-1"><strong style="color: var(--accent);">Phone:</strong> <a href="tel:+94775699694" class="text-white text-decoration-none">0775699694</a></p>
+          <p class="mb-0"><strong style="color: var(--accent);">Email:</strong> <a href="mailto:samudu104@gmail.com" class="text-white text-decoration-none">samudu104@gmail.com</a></p>
         </div>
-        <div class="col-lg-2 col-md-6">
+        <div class="col-lg-2 col-md-6 col-6">
           <h5>Quick Links</h5>
           <ul class="list-unstyled">
             <li><a href="index.html">Home</a></li>
-            <li><a href="products.html">Products</a></li>
+            <li><a href="products.html">Browse Products</a></li>
             <li><a href="about.html">About Us</a></li>
-            <li><a href="contact.html">Contact</a></li>
+            <li><a href="contact.html">Contact &amp; Map</a></li>
           </ul>
         </div>
-        <div class="col-lg-3 col-md-6">
-          <h5>Our Products</h5>
+        <div class="col-lg-3 col-md-6 col-6">
+          <h5>Categories</h5>
           <ul class="list-unstyled">
-            <li><a href="products.html">Bearings (NTN, NSK)</a></li>
-            <li><a href="products.html">Drive Belts</a></li>
-            <li><a href="products.html">Bolts &amp; Nuts</a></li>
-            <li><a href="products.html">Hand Tractor Parts</a></li>
-            <li><a href="products.html">Agri Machinery Parts</a></li>
+            <li><a href="products.html?category=bearings">Bearings (NTN, NSK)</a></li>
+            <li><a href="products.html?category=belts">Drive Belts (Mitsuboshi)</a></li>
+            <li><a href="products.html?category=fasteners">Stainless Steel Bolts</a></li>
+            <li><a href="products.html?category=seals">Rotary Oil Seals</a></li>
+            <li><a href="products.html?category=tractor">Hand Tractor Parts</a></li>
           </ul>
         </div>
         <div class="col-lg-3 col-md-6">
-          <h5>Contact Info</h5>
+          <h5>Shop Location</h5>
           <div class="contact-item">
             <i class="fas fa-map-marker-alt"></i>
-            <a href="https://maps.app.goo.gl/N1KxEUKqQTb4CfQ67" target="_blank">View on Google Maps</a>
-          </div>
-          <div class="contact-item">
-            <i class="fas fa-phone"></i>
-            <a href="tel:0775699694">0775699694</a>
-          </div>
-          <div class="contact-item">
-            <i class="fab fa-whatsapp"></i>
-            <a href="https://wa.me/94775699694" target="_blank">0775699694 (WhatsApp)</a>
+            <a href="https://maps.app.goo.gl/N1KxEUKqQTb4CfQ67" target="_blank" rel="noopener">Fourway Junction, Hikkaluwa East, Hikkaduwa</a>
           </div>
           <div class="contact-item">
             <i class="fas fa-clock"></i>
-            <span>8:00 AM – 6:30 PM</span>
+            <span>8:00 AM &ndash; 6:30 PM (Daily)</span>
+          </div>
+          <div class="contact-item">
+            <i class="fab fa-whatsapp"></i>
+            <a href="https://wa.me/94775699694" target="_blank" rel="noopener">WhatsApp: 0775699694</a>
+          </div>
+          <div class="mt-3">
+            <a href="https://maps.app.goo.gl/N1KxEUKqQTb4CfQ67" target="_blank" rel="noopener" class="btn btn-sm btn-outline-primary">
+              <i class="fas fa-location-arrow me-1"></i> Get Directions
+            </a>
           </div>
         </div>
       </div>
       <div class="row footer-bottom">
-        <div class="col-md-6 text-md-start text-center">
+        <div class="col-md-6 text-md-start text-center mb-0">
           <p class="mb-0">&copy; 2026 GM Motors. All Rights Reserved.</p>
         </div>
         <div class="col-md-6 text-md-end text-center">
-          <p class="mb-0">Established Since 1997.</p>
+          <p class="mb-0">Serving Sri Lankan Agriculture Since 1997.</p>
         </div>
       </div>
     </div>
   </footer>
 
-  <!-- Floating WhatsApp Button -->
-  <a href="https://wa.me/94775699694" target="_blank" class="whatsapp-float" id="whatsappFloat"
-    aria-label="Chat on WhatsApp">
+  <!-- Unified Mobile Bottom Action Bar -->
+  <nav class="mobile-bottom-bar" aria-label="Quick Actions">
+    <a href="products.html" class="mobile-bar-item" id="bottomBarProducts">
+      <i class="fas fa-box-open"></i>
+      <span>Products</span>
+    </a>
+    <a href="tel:+94775699694" class="mobile-bar-item" id="bottomBarCall">
+      <i class="fas fa-phone-alt"></i>
+      <span>Call</span>
+    </a>
+    <a href="https://wa.me/94775699694?text=Hello%20GM%20Motors%2C%20I%20would%20like%20to%20inquire%20about%20spare%20parts" target="_blank" rel="noopener" class="mobile-bar-item item-whatsapp" id="bottomBarWhatsApp">
+      <i class="fab fa-whatsapp"></i>
+      <span>WhatsApp</span>
+    </a>
+    <a href="https://maps.app.goo.gl/N1KxEUKqQTb4CfQ67" target="_blank" rel="noopener" class="mobile-bar-item item-directions" id="bottomBarDirections">
+      <i class="fas fa-map-marked-alt"></i>
+      <span>Directions</span>
+    </a>
+  </nav>
+
+  <!-- Desktop Floating WhatsApp Button -->
+  <a href="https://wa.me/94775699694?text=Hello%20GM%20Motors%2C%20I%20would%20like%20to%20inquire%20about%20spare%20parts" target="_blank" rel="noopener" class="whatsapp-float" id="whatsappFloat" aria-label="Chat on WhatsApp">
     <i class="fab fa-whatsapp"></i>
-    <span class="wa-tooltip">Chat on WhatsApp</span>
+    <span class="wa-tooltip">Chat with GM Motors</span>
   </a>
 
   <!-- Back to Top Button -->
@@ -276,12 +411,8 @@
     <i class="fas fa-chevron-up"></i>
   </a>
 
-  <!-- Lightbox Overlay -->
-  <div class="lightbox-overlay">
-    <button class="lightbox-close"><i class="fas fa-times"></i></button>
-    <img src="" alt="Zoomed Image">
-  </div>
-
+  <!-- Core Scripts -->
+  <script src="js/products-data.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/script.js"></script>
 </body>

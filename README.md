@@ -1,76 +1,141 @@
-# GM-Frontend
+# GM Motors — Hand Tractor Spare Parts Website
 
-GM-Frontend is the web frontend for a spare part shop, providing an online platform to showcase products, enable customer inquiries, and deliver an engaging user experience optimized for automotive or mechanical parts retail.
+Modern, responsive web application for **GM Motors**, a real agricultural machinery and hand tractor spare parts business established in 1997 in Hikkaduwa, Sri Lanka.
 
-## Features
-
-- **Homepage:** Introduction to the shop, featured products, and navigation links.
-- **Products Page:** Browse and search available spare parts with images and descriptions.
-- **About Page:** Information about the shop's history, values, and team.
-- **Contact Page:** Simple contact form and business contact information.
-- **Responsive Design:** Looks great on desktop, tablet, and mobile devices.
-
-## Technologies Used
-
-- **HTML:** Structure and layout (≈74% of code)
-- **CSS:** Styling and responsive design (≈17% of code)
-- **JavaScript:** Interactivity and DOM manipulation (≈9% of code)
-
-## Getting Started
-
-### Prerequisites
-
-- Any modern web browser (Chrome, Firefox, Edge, Safari)
-- Optionally: VS Code or your preferred code editor
-
-### Installation
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/basdilhan/GM-frontend.git
-   ```
-2. Navigate into the project directory:
-   ```bash
-   cd GM-frontend
-   ```
-3. Open `index.html` in your browser to view the main page.
-
-### Project Structure
-
-```
-/
-│-- index.html
-│-- about.html
-│-- products.html
-│-- contact.html
-│-- css/            # Stylesheets
-│-- js/             # JavaScript files
-│-- images/         # Images for products and design
-```
-
-- **`index.html`**: Main entry point (homepage)
-- **`products.html`**: Lists spare parts/products
-- **`about.html`**: Information about the business
-- **`contact.html`**: Contact form and details
-
-## Customization
-
-- Add new products by editing `products.html` or updating the images in the `images/` directory.
-- Style updates can be made in the `css/` folder.
-- Interactive behavior and functionality enhancements can be coded in the `js/` folder.
-
-## Contributing
-
-Contributions are welcome! Please open an issue or submit a pull request if you'd like to add new features or fix bugs.
-
-## License
-
-This project is licensed under the [MIT License](LICENSE).
-
-## Contact
-
-For business inquiries or support, see the [Contact](contact.html) page.
+Live Production URL: [https://gmmotors04.netlify.app/](https://gmmotors04.netlify.app/)  
+Repository: [https://github.com/basdilhan/GM-frontend](https://github.com/basdilhan/GM-frontend)
 
 ---
 
-**GM-Frontend** – The online presence for your trusted spare part shop.
+## Verified Business Information
+
+- **Business Name:** GM Motors &ndash; Tractor Spare Parts
+- **Tagline / Establishment:** Since 1997 &bull; Your Trusted Partner
+- **Physical Address:** Fourway Junction, Hikkaluwa East, Hikkaduwa, Southern Province, Sri Lanka
+- **Phone (Voice):** `0775699694` (International: `+94775699694`)
+- **WhatsApp:** `https://wa.me/94775699694`
+- **Email:** `samudu104@gmail.com`
+- **Opening Hours:** Daily 8:00 AM &ndash; 6:30 PM (Sri Lanka Standard Time, UTC+5:30)
+- **Exact Coordinates:** `6.1414084, 80.1355102` (CID: `0x3ae17798517c2a27:0x507561e461a55bb2`)
+- **Google Maps Profile:** [https://maps.app.goo.gl/N1KxEUKqQTb4CfQ67](https://maps.app.goo.gl/N1KxEUKqQTb4CfQ67)
+
+### Stocked Brands & Classification
+- **NTN** (Original Japan &ndash; Precision Bearings)
+- **NSK** (Original Japan &ndash; Industrial & Agricultural Bearings)
+- **FBJ** (Genuine Vietnam &ndash; Durable Cost-Effective Bearings)
+- **Mitsuboshi / Bando** (Original Japan &ndash; Heavy-Duty Agricultural V-Belts)
+- **NPR** (Original Japan &ndash; Single-Cylinder Diesel Piston Ring Sets)
+- **KUBOTA** (Genuine &amp; OEM Compatible Tractor &amp; Engine Spares)
+- **Standard / High-Tensile** (Stainless steel corrosion-resistant bolts &amp; nuts, rotary oil seals)
+
+### Supported Tractor Models
+- **RK 80** (Walking Hand Tractor)
+- **K75** (Walking Two-Wheel Tractor)
+- **ER50** (Two-Wheel Agricultural Tractor)
+- **ER65** (Two-Wheel Agricultural Tractor)
+- **Landmaster** (Cultivator & Rotary Tiller)
+- **Kubota 105** (Agricultural Combine & Tractor Components)
+
+---
+
+## Key Features & Mobile UX Architecture
+
+1. **Unified Mobile Bottom Action Bar (< 992px):**
+   - 4 accessible touch targets (≥ 48px): **Products**, **Call**, **WhatsApp**, and **Directions**.
+   - Safe area inset padding (`env(safe-area-inset-bottom)`).
+   - Omitted floating WhatsApp bubble on mobile screens to completely eliminate control collision.
+2. **Compact Mobile Header & Offcanvas Drawer:**
+   - Real-time shop open/closed status pill (calculates based on Sri Lanka Time).
+   - Fast offcanvas drawer for Home, Products, About, Contact, and direct shop shortcuts.
+3. **Instant Search & Multi-Faceted Catalogue Filter:**
+   - Real-time instant search input matching part code (e.g. `6205`), tractor model (e.g. `RK 80`), brand, dimensions (`30x60x12`), or Sinhala terms.
+   - One-tap tractor model filter pills and component category pills.
+   - Synchronized with browser URL parameters (`?category=bearings`, `?model=RK+80`, `?q=...`) for shareable, direct-link filtering.
+4. **Context-Preserving WhatsApp Inquiries:**
+   - Clicking *"Ask Price & Stock"* automatically opens WhatsApp with a prefilled, URL-encoded inquiry specifying part name, part code, brand, and compatible tractor model.
+   - Streamlined contact form with optional name/phone and auto-fill for parts.
+5. **Accessible Product Detail Modal:**
+   - High-detail specifications table (Inner Diameter, Outer Diameter, Width, Models, Availability).
+   - Image zoom on click/tap.
+   - Fully keyboard accessible (`Escape` key, backdrop click, focus management).
+6. **SEO & Accessibility:**
+   - Canonical URLs, Open Graph images, Twitter Cards, `sitemap.xml`, and `robots.txt`.
+   - Rich Schema.org `AutoPartsStore` structured data with verified geographic coordinates.
+   - `prefers-reduced-motion` compliance.
+
+---
+
+## Project Structure
+
+```
+/
+│-- index.html              # Homepage (compact hero, model quick-browse, shop story)
+│-- products.html           # Catalogue (search, filters, dynamic cards, modal)
+│-- about.html              # Business heritage, brand breakdown, storefront photo
+│-- contact.html            # Exact Google Maps embed, text address, inquiry form
+│-- robots.txt              # Production search engine crawler rules
+│-- sitemap.xml             # Canonical sitemap
+│-- test-website.js         # Automated verification test suite
+│-- css/
+│   └── style.css           # Design tokens, mobile bottom bar, modal, daylight contrast
+│-- js/
+│   ├── products-data.js    # Central product records & WhatsApp URL generator
+│   └── script.js           # Catalogue engine, drawer, status, modal & interactions
+└── images/                 # Genuine shop photos and product category visuals
+```
+
+---
+
+## Local Development & Preview
+
+Run a lightweight local HTTP server:
+```bash
+npx serve -l 3000 .
+```
+Then open `http://localhost:3000` in your web browser.
+
+### Running Automated Tests
+To run the verification test suite:
+```bash
+node test-website.js
+```
+
+---
+
+## Maintaining Product Data
+
+To add or update spare parts, edit `js/products-data.js`. No HTML modifications required!
+
+Each product record supports:
+```javascript
+{
+  id: "ntn-6205",
+  name: "6205 Deep Groove Ball Bearing",
+  sinhalaName: "6205 බෙයාරින්",
+  category: "bearings",         // bearings, belts, fasteners, seals, tractor, engine, kubota
+  brand: "NTN",
+  code: "6205",
+  origin: "Japan",
+  classification: "Original Japan",
+  compatibleModels: ["RK 80", "K75", "ER50"],
+  dimensions: {
+    inner_mm: 25,
+    outer_mm: 52,
+    width_mm: 15
+  },
+  image: "images/sl_bearings.png",
+  description: "High-grade Japanese deep groove ball bearing with superior load capacity...",
+  availabilityStatus: "In Stock", // "In Stock" or "Confirm Availability"
+  availabilityNote: "Regularly stocked item.",
+  searchAliases: ["6205", "25x52x15", "ntn 6205"]
+}
+```
+
+---
+
+## Netlify Deployment
+
+This repository is continuously deployed to Netlify:
+- **Build command:** (None required &ndash; pure static site)
+- **Publish directory:** `.` (root directory)
+- **Domain:** `https://gmmotors04.netlify.app`

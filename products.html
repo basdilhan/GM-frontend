@@ -4,28 +4,44 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Products | GM Motors</title>
+  <title>Spare Parts Catalogue | GM Motors – Hikkaduwa, Sri Lanka</title>
   <meta name="description"
-    content="Browse GM Motors' catalog of hand tractor spare parts, NTN/NSK bearings, drive belts, bolts, and agricultural machinery components.">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
-    rel="stylesheet">
+    content="Search GM Motors' catalogue of hand tractor spare parts (RK 80, K75, ER50, ER65, Landmaster, Kubota 105), NTN/NSK bearings, Mitsuboshi drive belts, and stainless fasteners.">
+  <link rel="canonical" href="https://gmmotors04.netlify.app/products.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="css/style.css">
-  <!-- SEO: Schema.org LocalBusiness -->
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://gmmotors04.netlify.app/products.html">
+  <meta property="og:title" content="Spare Parts Catalogue | GM Motors – Hikkaduwa">
+  <meta property="og:description" content="Find tractor parts, NTN/NSK bearings, Mitsuboshi belts, oil seals and bolts. Instant WhatsApp inquiry for price and stock.">
+  <meta property="og:image" content="https://gmmotors04.netlify.app/images/sl_agri_parts.png">
+
+  <!-- Schema.org LocalBusiness with Verified Data -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": "GM Motors",
-    "description": "Sri Lankan supplier of hand tractor spare parts, NTN NSK FBJ bearings, KUBOTA parts, drive belts, stainless steel bolts and agricultural machinery components.",
+    "@type": "AutoPartsStore",
+    "name": "GM Motors - Parts Catalogue",
+    "url": "https://gmmotors04.netlify.app/products.html",
     "telephone": "+94775699694",
     "email": "samudu104@gmail.com",
-    "openingHours": "Mo-Su 08:00-18:30",
-    "foundingDate": "1997",
-    "hasMap": "https://maps.app.goo.gl/N1KxEUKqQTb4CfQ67"
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Fourway Junction, Hikkaluwa East",
+      "addressLocality": "Hikkaduwa",
+      "addressRegion": "Southern Province",
+      "addressCountry": "LK"
+    },
+    "openingHours": "Mo-Su 08:00-18:30"
   }
   </script>
+
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="images/GM.png">
 </head>
@@ -33,245 +49,238 @@
 <body>
 
   <!-- Top Progress Bar -->
-  <div class="progress-bar-top"></div>
+  <div class="progress-bar-top" aria-hidden="true"></div>
 
-  <!-- Page Transition Overlay -->
-  <div class="page-transition"></div>
+  <!-- Mobile Top Header -->
+  <header class="mobile-top-header">
+    <a href="index.html" class="mobile-brand" aria-label="GM Motors Homepage">
+      <img src="images/GM.png" alt="GM Motors Logo">
+      <div class="mobile-brand-text">
+        <h1><span>GM</span> Motors</h1>
+        <p class="mobile-brand-sub">Parts Catalogue</p>
+      </div>
+    </a>
+    <div class="mobile-header-right">
+      <div class="mobile-status-pill">
+        <span class="shop-status-text"><span class="mobile-status-dot"></span> Open 8am-6:30pm</span>
+      </div>
+      <button type="button" class="mobile-menu-btn" id="mobileMenuToggle" aria-label="Open navigation menu">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </header>
 
-  <!-- Sidebar -->
-  <div class="sidebar">
+  <!-- Mobile Offcanvas Drawer -->
+  <div class="mobile-drawer-backdrop" id="mobileDrawerBackdrop" aria-hidden="true"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+    <div class="mobile-drawer-header">
+      <div class="d-flex align-items-center gap-2">
+        <img src="images/GM.png" alt="GM Motors" height="32">
+        <h5 class="mb-0 text-white fw-bold"><span>GM</span> Motors</h5>
+      </div>
+      <button type="button" class="mobile-drawer-close" id="mobileDrawerClose" aria-label="Close menu">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <nav class="mobile-drawer-nav">
+      <a href="index.html"><i class="fas fa-home"></i> <span>Home</span></a>
+      <a href="products.html" class="active"><i class="fas fa-box-open"></i> <span>Products &amp; Parts</span></a>
+      <a href="about.html"><i class="fas fa-info-circle"></i> <span>About Us</span></a>
+      <a href="contact.html"><i class="fas fa-map-marker-alt"></i> <span>Contact &amp; Location</span></a>
+    </nav>
+    <div class="mobile-drawer-quick">
+      <h6>Direct Shop Actions</h6>
+      <div class="mobile-drawer-actions">
+        <a href="tel:+94775699694" class="btn btn-primary"><i class="fas fa-phone-alt"></i> Call 0775699694</a>
+        <a href="https://wa.me/94775699694?text=Hello%20GM%20Motors%2C%20I%20would%20like%20to%20inquire%20about%20spare%20parts" target="_blank" rel="noopener" class="btn btn-inquire-wa"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
+        <a href="https://maps.app.goo.gl/N1KxEUKqQTb4CfQ67" target="_blank" rel="noopener" class="btn btn-outline-primary"><i class="fas fa-location-arrow"></i> Directions to Shop</a>
+      </div>
+    </div>
+    <div class="mobile-drawer-location">
+      <p class="mb-1 text-white fw-bold"><i class="fas fa-store me-1 text-warning"></i> Fourway Junction, Hikkaluwa East</p>
+      <p class="mb-0">Hikkaduwa, Southern Province, Sri Lanka<br>Open Daily: 8:00 AM &ndash; 6:30 PM</p>
+    </div>
+  </aside>
+
+  <!-- Desktop Permanent Mini-Sidebar -->
+  <aside class="sidebar" aria-label="Desktop Navigation">
     <div class="sidebar-header">
-      <img src="images/GM.png" alt="GM Motors">
+      <img src="images/GM.png" alt="GM Motors Logo">
       <h4><span>GM</span> Motors</h4>
     </div>
     <div class="sidebar-nav">
-      <div class="sidebar-section-title">Menu</div>
-      <a href="index.html"><i class="fas fa-home"></i> <span>Home</span></a>
-      <a href="products.html" class="active"><i class="fas fa-box-open"></i> <span>Products</span></a>
-      <a href="about.html"><i class="fas fa-info-circle"></i> <span>About</span></a>
-      <a href="contact.html"><i class="fas fa-envelope"></i> <span>Contact</span></a>
+      <div class="sidebar-section-title">Navigation</div>
+      <a href="index.html" title="Home"><i class="fas fa-home"></i> <span>Home</span></a>
+      <a href="products.html" class="active" title="Products"><i class="fas fa-box-open"></i> <span>Products</span></a>
+      <a href="about.html" title="About Us"><i class="fas fa-info-circle"></i> <span>About Us</span></a>
+      <a href="contact.html" title="Contact"><i class="fas fa-envelope"></i> <span>Contact</span></a>
     </div>
     <div class="sidebar-footer">
       <div class="sidebar-social">
-        <a href="#"><i class="fab fa-facebook-f"></i></a>
-        <a href="https://wa.me/94775699694" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        <a href="https://wa.me/94775699694" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        <a href="https://maps.app.goo.gl/N1KxEUKqQTb4CfQ67" target="_blank" rel="noopener" aria-label="Google Maps"><i class="fas fa-map-marker-alt"></i></a>
       </div>
       <p>&copy; 2026 GM Motors</p>
     </div>
-  </div>
+  </aside>
 
   <!-- Page Loader -->
-  <div class="page-loader">
+  <div class="page-loader" aria-hidden="true">
     <img src="images/GM.png" alt="Loading..." class="loader-logo">
     <div class="loader-bar"></div>
   </div>
 
-
-
   <!-- Page Header -->
   <header class="page-header" style="background: url('images/sl_agri_parts.png') center/cover no-repeat;">
-    <div class="container fade-in-up">
+    <div class="container">
       <div class="breadcrumb-line">
         <a href="index.html">Home</a>
         <div class="breadcrumb-dot"></div>
-        <span>Products</span>
+        <span>Products &amp; Parts</span>
       </div>
-      <h1>Our <span class="text-gradient">Products</span></h1>
-      <p class="lead mb-0">Premium components for maximum agricultural efficiency &ndash; original Japan &amp; Vietnam products, tractor models &amp; stainless fasteners.</p>
+      <h1>Spare Parts <span class="text-gradient">Catalogue</span></h1>
+      <p class="lead mb-0">Search by part code, bearing number (e.g. 6205), tractor model, or dimensions. Inquire directly on WhatsApp.</p>
     </div>
   </header>
 
-  <!-- Product Filter Bar -->
-  <section class="filter-section">
+  <!-- Search & Filter Controls -->
+  <section class="section-padding py-4">
     <div class="container">
-      <div class="d-flex flex-wrap gap-2 justify-content-center align-items-center">
-        <span class="text-white fw-bold me-2"><i class="fas fa-filter me-1"></i> Filter:</span>
-        <button class="filter-btn active" data-filter="all" id="filterAll">All Products</button>
-        <button class="filter-btn" data-filter="bearings" id="filterBearings">Bearings</button>
-        <button class="filter-btn" data-filter="belts" id="filterBelts">Drive Belts</button>
-        <button class="filter-btn" data-filter="fasteners" id="filterFasteners">Bolts &amp; Nuts</button>
-        <button class="filter-btn" data-filter="tractor" id="filterTractor">Tractor Parts</button>
-        <button class="filter-btn" data-filter="kubota" id="filterKubota">KUBOTA</button>
-        <button class="filter-btn" data-filter="agri" id="filterAgri">Agri Machinery</button>
-        <button class="filter-btn" data-filter="engine" id="filterEngine">Engine Parts</button>
+      <div class="catalog-header-bar">
+        <!-- Search Input -->
+        <div class="catalog-search-wrapper mb-3">
+          <i class="fas fa-search search-icon" aria-hidden="true"></i>
+          <input type="search" id="catalogSearch" class="catalog-search-input"
+            placeholder="Search part name, code (e.g. 6205), model (RK 80), dimensions (30x60x12)..."
+            aria-label="Search spare parts catalogue">
+          <button type="button" id="catalogSearchClear" class="catalog-search-clear" aria-label="Clear search">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+
+        <!-- Filter by Tractor Model -->
+        <div class="mb-3">
+          <div class="filter-group-title">
+            <i class="fas fa-tractor text-warning"></i> Supported Tractor Models:
+          </div>
+          <div class="filter-pills-row" id="modelPills">
+            <!-- Populated via script.js -->
+            <button type="button" class="pill-btn active" data-model="all">All Models</button>
+            <button type="button" class="pill-btn" data-model="RK 80">RK 80</button>
+            <button type="button" class="pill-btn" data-model="K75">K75</button>
+            <button type="button" class="pill-btn" data-model="ER50">ER50</button>
+            <button type="button" class="pill-btn" data-model="ER65">ER65</button>
+            <button type="button" class="pill-btn" data-model="Landmaster">Landmaster</button>
+            <button type="button" class="pill-btn" data-model="Kubota 105">Kubota 105</button>
+          </div>
+        </div>
+
+        <!-- Filter by Component Category -->
+        <div class="mb-2">
+          <div class="filter-group-title">
+            <i class="fas fa-layer-group text-warning"></i> Component Categories:
+          </div>
+          <div class="filter-pills-row" id="categoryPills">
+            <!-- Populated via script.js -->
+            <button type="button" class="pill-btn active" data-cat="all">All Categories</button>
+          </div>
+        </div>
+
+        <!-- Active Filters & Results Count -->
+        <div class="active-filters-bar">
+          <span class="results-count-badge" id="resultsCount">Loading catalogue...</span>
+          <button type="button" class="clear-filters-btn" id="clearFiltersBtn">
+            <i class="fas fa-undo me-1"></i> Reset Filters
+          </button>
+        </div>
+      </div>
+
+      <!-- Empty State (Hidden by default) -->
+      <div class="catalog-empty-state" id="catalogEmptyState" style="display: none;">
+        <i class="fas fa-search-minus"></i>
+        <h4>No Matching Parts Found for <span id="emptySearchQuery">your search</span></h4>
+        <p>We stock hundreds of additional bearings, seals, belts, and bolts at our Hikkaduwa shop that may not yet be listed online. WhatsApp us a photo or part number for quick stock confirmation.</p>
+        <div class="d-flex flex-wrap gap-3 justify-content-center">
+          <a href="https://wa.me/94775699694?text=Hello%20GM%20Motors%2C%20I%20am%20looking%20for%20a%20spare%20part" id="emptyWaBtn" target="_blank" rel="noopener" class="btn btn-inquire-wa btn-lg">
+            <i class="fab fa-whatsapp me-2"></i>Inquire on WhatsApp
+          </a>
+          <a href="tel:+94775699694" class="btn btn-outline-primary btn-lg">
+            <i class="fas fa-phone-alt me-2"></i>Call: 0775699694
+          </a>
+        </div>
+      </div>
+
+      <!-- Products Grid -->
+      <div class="row g-4" id="catalogGrid">
+        <!-- Dynamically rendered by script.js from products-data.js -->
+        <div class="col-12 text-center py-5">
+          <div class="spinner-border text-warning" role="status">
+            <span class="visually-hidden">Loading parts...</span>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Products Section -->
-  <section class="section-padding">
-    <div class="container">
-      <div class="row g-5">
-
-        <!-- Product Category 1 – Bearings -->
-        <div class="col-lg-4 col-md-6 mb-4 product-item" data-category="bearings">
-          <div class="product-card h-100">
-            <div class="card-img-wrapper">
-              <img src="images/sl_bearings.png" alt="Bearings – NTN, NSK">
-            </div>
-            <div class="card-body mt-2">
-              <div class="icon-wrapper">
-                <i class="fas fa-circle-notch"></i>
-              </div>
-              <h4 class="card-title">Bearings</h4>
-              <span class="stock-badge in-stock"><i class="fas fa-check-circle me-1"></i>In Stock</span>
-              <p class="card-text mt-2">Original Japan &amp; Vietnam bearings from <strong>NTN</strong>,
-                <strong>NSK</strong> &amp; <strong>FBJ</strong> &ndash; high-load capacity, engineered for heavy agricultural machinery.
-                All standard metric and imperial sizes available.</p>
-              <a href="contact.html" class="btn btn-outline-primary btn-sm mt-3 w-100">Inquire Now</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Product Category 2 – Drive Belts -->
-        <div class="col-lg-4 col-md-6 mb-4 product-item" data-category="belts">
-          <div class="product-card h-100">
-            <div class="card-img-wrapper">
-              <img src="images/sl_belts.png" alt="Drive Belts">
-            </div>
-            <div class="card-body mt-2">
-              <div class="icon-wrapper">
-                <i class="fas fa-infinity"></i>
-              </div>
-              <h4 class="card-title">Drive Belts</h4>
-              <span class="stock-badge in-stock"><i class="fas fa-check-circle me-1"></i>In Stock</span>
-              <p class="card-text mt-2">Tough V-belts and timing belts made from reinforced rubber to withstand
-                continuous tension and harsh field environments.</p>
-              <a href="contact.html" class="btn btn-outline-primary btn-sm mt-3 w-100">Inquire Now</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Product Category 3 – Bolts & Nuts -->
-        <div class="col-lg-4 col-md-6 mb-4 product-item" data-category="fasteners">
-          <div class="product-card h-100">
-            <div class="card-img-wrapper">
-              <img src="images/sl_bolts.png" alt="Bolts &amp; Nuts">
-            </div>
-            <div class="card-body mt-2">
-              <div class="icon-wrapper">
-                <i class="fas fa-screwdriver"></i>
-              </div>
-              <h4 class="card-title">Bolts &amp; Nuts</h4>
-              <span class="stock-badge in-stock"><i class="fas fa-check-circle me-1"></i>In Stock</span>
-              <p class="card-text mt-2">Original <strong>stainless steel</strong> bolts &amp; nuts &ndash; high-tensile, corrosion-resistant fasteners to keep your machinery structurally sound in all field conditions. Metric &amp; imperial sizes in stock.</p>
-              <a href="contact.html" class="btn btn-outline-primary btn-sm mt-3 w-100">Inquire Now</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Product Category 4 – Hand Tractor Parts -->
-        <div class="col-lg-4 col-md-6 mb-4 product-item" data-category="tractor">
-          <div class="product-card h-100">
-            <div class="card-img-wrapper">
-              <img src="images/sl_hand_tractor.png" alt="Hand Tractor Parts">
-            </div>
-            <div class="card-body mt-2">
-              <div class="icon-wrapper">
-                <i class="fas fa-cogs"></i>
-              </div>
-              <h4 class="card-title">Hand Tractor Parts</h4>
-              <span class="stock-badge in-stock"><i class="fas fa-check-circle me-1"></i>In Stock</span>
-              <p class="card-text mt-2">Complete range of replacements for two-wheel walking tractors,
-                including tines, cables, engine components and attachments.</p>
-              <a href="contact.html" class="btn btn-outline-primary btn-sm mt-3 w-100">Inquire Now</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Product Category 5 – Agri-Machinery Parts -->
-        <div class="col-lg-4 col-md-6 mb-4 product-item" data-category="agri">
-          <div class="product-card h-100">
-            <div class="card-img-wrapper">
-              <img src="images/sl_agri_parts.png" alt="Agricultural Machinery Parts">
-            </div>
-            <div class="card-body mt-2">
-              <div class="icon-wrapper">
-                <i class="fas fa-tractor"></i>
-              </div>
-              <h4 class="card-title">Agri-Machinery Parts</h4>
-              <span class="stock-badge contact"><i class="fas fa-phone me-1"></i>Contact for Availability</span>
-              <p class="card-text mt-2">Specialized gears, hydraulics, and attachments for various large-scale
-                agricultural combine harvesters and tractors.</p>
-              <a href="contact.html" class="btn btn-outline-primary btn-sm mt-3 w-100">Inquire Now</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Product Category 6 – Tractor Models / Bands -->
-        <div class="col-lg-4 col-md-6 mb-4 product-item" data-category="tractor">
-          <div class="product-card h-100">
-            <div class="card-img-wrapper">
-              <img src="images/sl_hand_tractor.png" alt="Tractor Models RK80 K75 ER50 ER65">
-            </div>
-            <div class="card-body mt-2">
-              <div class="icon-wrapper">
-                <i class="fas fa-tractor"></i>
-              </div>
-              <h4 class="card-title">Tractor Models &amp; Bands</h4>
-              <span class="stock-badge in-stock"><i class="fas fa-check-circle me-1"></i>In Stock</span>
-              <p class="card-text mt-2">Spare parts for popular tractor bands: <strong>RK80</strong>, <strong>K75</strong>, <strong>ER50</strong> &amp; <strong>ER65</strong>. Engine parts, cables, blades, tines and more for most models available.</p>
-              <a href="contact.html" class="btn btn-outline-primary btn-sm mt-3 w-100">Inquire Now</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Product Category 7 – KUBOTA Parts -->
-        <div class="col-lg-4 col-md-6 mb-4 product-item" data-category="kubota">
-          <div class="product-card h-100">
-            <div class="card-img-wrapper">
-              <img src="images/sl_agri_parts.png" alt="KUBOTA Parts">
-            </div>
-            <div class="card-body mt-2">
-              <div class="icon-wrapper">
-                <i class="fas fa-cogs"></i>
-              </div>
-              <h4 class="card-title">KUBOTA Parts</h4>
-              <span class="stock-badge contact"><i class="fas fa-phone me-1"></i>Contact for Availability</span>
-              <p class="card-text mt-2">Genuine and compatible spare parts for <strong>KUBOTA</strong> tractors &ndash; hydraulics, filters, engine components, belts and more. Original Japan quality to keep your KUBOTA running strong.</p>
-              <a href="contact.html" class="btn btn-outline-primary btn-sm mt-3 w-100">Inquire Now</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Product Category 8 – NPR Ring Sets -->
-        <div class="col-lg-4 col-md-6 mb-4 product-item" data-category="engine">
-          <div class="product-card h-100">
-            <div class="card-img-wrapper">
-              <img src="images/sl_agri_parts.png" alt="NPR Ring Sets">
-            </div>
-            <div class="card-body mt-2">
-              <div class="icon-wrapper">
-                <i class="fas fa-circle-notch"></i>
-              </div>
-              <h4 class="card-title">NPR Ring Sets</h4>
-              <span class="stock-badge in-stock"><i class="fas fa-check-circle me-1"></i>In Stock</span>
-              <p class="card-text mt-2">Original Japan <strong>NPR</strong> piston ring sets &ndash; precision-engineered for reliable engine sealing, reduced oil consumption, and long service life in hand tractors and agricultural machinery.</p>
-              <a href="contact.html" class="btn btn-outline-primary btn-sm mt-3 w-100">Inquire Now</a>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Quick Contact Banner -->
+  <!-- Photo Identification CTA Banner -->
   <section class="cta-banner py-5">
     <div class="container text-center position-relative" style="z-index: 2;">
-      <h3 class="mb-3 fw-bold" style="color: #111;">Can't Find What You're Looking For?</h3>
-      <p class="mb-4" style="color: #333;">Give us a call or WhatsApp us. We stock a wide range of hand tractor
-        and agri machinery spare parts.</p>
-      <a href="tel:0775699694" class="btn btn-dark btn-lg px-5" style="border-radius: 4px; font-weight: 700;">
-        <i class="fas fa-phone me-2"></i>Call Us: 0775699694
-      </a>
-      &nbsp;
-      <a href="https://wa.me/94775699694" target="_blank" class="btn btn-dark btn-lg px-5"
-        style="border-radius: 4px; font-weight: 700;">
-        <i class="fab fa-whatsapp me-2"></i>WhatsApp Us
-      </a>
+      <h3 class="mb-2 fw-bold text-dark">Have an Unidentified or Broken Part?</h3>
+      <p class="mb-4 text-dark" style="max-width: 650px; margin: 0 auto;">Send us clear photos showing the markings, measurements, or sample. We will identify the matching bearing, seal, belt, or tractor part and confirm availability.</p>
+      <div class="d-flex flex-wrap gap-3 justify-content-center">
+        <a href="https://wa.me/94775699694?text=Hello%20GM%20Motors%2C%20I%20have%20a%20photo%20of%20a%20part%20to%20identify." target="_blank" rel="noopener" class="btn btn-dark btn-lg px-4">
+          <i class="fab fa-whatsapp me-2 text-success"></i>WhatsApp a Part Photo
+        </a>
+        <a href="tel:+94775699694" class="btn btn-outline-dark btn-lg px-4">
+          <i class="fas fa-phone me-2"></i>Call: 0775699694
+        </a>
+      </div>
     </div>
   </section>
+
+  <!-- Accessible Product Details Modal -->
+  <div class="product-modal-backdrop" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="product-modal-dialog">
+      <button type="button" class="product-modal-close" id="productModalClose" aria-label="Close product specifications">
+        <i class="fas fa-times"></i>
+      </button>
+      <div class="modal-img-container" id="modalImgContainer" title="Click or tap to zoom image">
+        <img src="" id="modalImg" alt="">
+        <div class="product-zoom-hint"><i class="fas fa-search-plus me-1"></i> Tap to Zoom</div>
+      </div>
+      <div class="product-modal-body">
+        <div class="d-flex flex-wrap gap-2 mb-2">
+          <span class="product-brand-tag" id="modalBrand"></span>
+          <span class="product-origin-tag" id="modalOrigin"></span>
+        </div>
+        <h3 class="fw-bold text-white mb-1" id="modalTitle"></h3>
+        <p class="text-warning small mb-2" id="modalSinhala"></p>
+        <div class="product-card-code mb-3" id="modalCode"></div>
+        <p class="text-secondary mb-3" id="modalDesc"></p>
+
+        <div class="p-3 rounded mb-3" style="background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border);">
+          <strong class="text-white small d-block mb-1">Compatible Tractor Models:</strong>
+          <span class="text-secondary small" id="modalModels"></span>
+        </div>
+
+        <table class="modal-spec-table">
+          <tbody id="modalSpecs">
+            <!-- Populated via script.js -->
+          </tbody>
+        </table>
+
+        <div class="mt-4 d-flex flex-wrap gap-3">
+          <a href="https://wa.me/94775699694?text=Hello%20GM%20Motors%2C%20I%20would%20like%20to%20inquire%20about%20a%20part" id="modalWaBtn" target="_blank" rel="noopener" class="btn btn-inquire-wa flex-grow-1 py-3 justify-content-center">
+            <i class="fab fa-whatsapp fa-lg"></i> Inquire Price &amp; Stock on WhatsApp
+          </a>
+          <a href="tel:+94775699694" class="btn btn-outline-primary py-3 px-4">
+            <i class="fas fa-phone-alt"></i> Call Shop
+          </a>
+        </div>
+        <p class="text-muted small text-center mt-2 mb-0">Opens WhatsApp with the exact part details prefilled for you to send.</p>
+      </div>
+    </div>
+  </div>
 
   <!-- Footer -->
   <footer class="footer">
@@ -279,68 +288,88 @@
       <div class="row g-4">
         <div class="col-lg-4 col-md-6">
           <div class="footer-brand">
-            <img src="images/GM.png" alt="GM Motors" height="30" style="object-fit:contain; max-width:80px;">
+            <img src="images/GM.png" alt="GM Motors" height="32" style="object-fit:contain;">
             <h5 class="mb-0">GM Motors</h5>
           </div>
-          <p>Your trusted Sri Lankan supplier for hand tractor spare parts, original Japan bearings (NTN,
-            NSK), belts, bolts and agricultural machinery components.</p>
-          <p><strong style="color: var(--accent);">Email:</strong> <a
-              href="mailto:samudu104@gmail.com">samudu104@gmail.com</a></p>
+          <p>Tractor Spare Parts &bull; Fourway Junction, Hikkaluwa East, Hikkaduwa.<br>Original Japanese bearings, heavy-duty belts, stainless bolts, and walking tractor parts since 1997.</p>
+          <p class="mb-1"><strong style="color: var(--accent);">Phone:</strong> <a href="tel:+94775699694" class="text-white text-decoration-none">0775699694</a></p>
+          <p class="mb-0"><strong style="color: var(--accent);">Email:</strong> <a href="mailto:samudu104@gmail.com" class="text-white text-decoration-none">samudu104@gmail.com</a></p>
         </div>
-        <div class="col-lg-2 col-md-6">
+        <div class="col-lg-2 col-md-6 col-6">
           <h5>Quick Links</h5>
           <ul class="list-unstyled">
             <li><a href="index.html">Home</a></li>
-            <li><a href="products.html">Products</a></li>
+            <li><a href="products.html">Browse Products</a></li>
             <li><a href="about.html">About Us</a></li>
-            <li><a href="contact.html">Contact</a></li>
+            <li><a href="contact.html">Contact &amp; Map</a></li>
           </ul>
         </div>
-        <div class="col-lg-3 col-md-6">
-          <h5>Our Products</h5>
+        <div class="col-lg-3 col-md-6 col-6">
+          <h5>Categories</h5>
           <ul class="list-unstyled">
-            <li><a href="products.html">Bearings (NTN, NSK)</a></li>
-            <li><a href="products.html">Drive Belts</a></li>
-            <li><a href="products.html">Bolts &amp; Nuts</a></li>
-            <li><a href="products.html">Hand Tractor Parts</a></li>
-            <li><a href="products.html">Agri Machinery Parts</a></li>
+            <li><a href="products.html?category=bearings">Bearings (NTN, NSK)</a></li>
+            <li><a href="products.html?category=belts">Drive Belts (Mitsuboshi)</a></li>
+            <li><a href="products.html?category=fasteners">Stainless Steel Bolts</a></li>
+            <li><a href="products.html?category=seals">Rotary Oil Seals</a></li>
+            <li><a href="products.html?category=tractor">Hand Tractor Parts</a></li>
           </ul>
         </div>
         <div class="col-lg-3 col-md-6">
-          <h5>Contact Info</h5>
+          <h5>Shop Location</h5>
           <div class="contact-item">
             <i class="fas fa-map-marker-alt"></i>
-            <a href="https://maps.app.goo.gl/N1KxEUKqQTb4CfQ67" target="_blank">View on Google Maps</a>
-          </div>
-          <div class="contact-item">
-            <i class="fas fa-phone"></i>
-            <a href="tel:0775699694">0775699694</a>
-          </div>
-          <div class="contact-item">
-            <i class="fab fa-whatsapp"></i>
-            <a href="https://wa.me/94775699694" target="_blank">0775699694 (WhatsApp)</a>
+            <a href="https://maps.app.goo.gl/N1KxEUKqQTb4CfQ67" target="_blank" rel="noopener">Fourway Junction, Hikkaluwa East, Hikkaduwa</a>
           </div>
           <div class="contact-item">
             <i class="fas fa-clock"></i>
-            <span>8:00 AM – 6:30 PM</span>
+            <span>8:00 AM &ndash; 6:30 PM (Daily)</span>
+          </div>
+          <div class="contact-item">
+            <i class="fab fa-whatsapp"></i>
+            <a href="https://wa.me/94775699694" target="_blank" rel="noopener">WhatsApp: 0775699694</a>
+          </div>
+          <div class="mt-3">
+            <a href="https://maps.app.goo.gl/N1KxEUKqQTb4CfQ67" target="_blank" rel="noopener" class="btn btn-sm btn-outline-primary">
+              <i class="fas fa-location-arrow me-1"></i> Get Directions
+            </a>
           </div>
         </div>
       </div>
       <div class="row footer-bottom">
-        <div class="col-md-6 text-md-start text-center">
+        <div class="col-md-6 text-md-start text-center mb-0">
           <p class="mb-0">&copy; 2026 GM Motors. All Rights Reserved.</p>
         </div>
         <div class="col-md-6 text-md-end text-center">
-          <p class="mb-0">Established Since 1997.</p>
+          <p class="mb-0">Serving Sri Lankan Agriculture Since 1997.</p>
         </div>
       </div>
     </div>
   </footer>
 
-  <!-- Floating WhatsApp Button -->
-  <a href="https://wa.me/94775699694" target="_blank" class="whatsapp-float" id="whatsappFloat" aria-label="Chat on WhatsApp">
+  <!-- Unified Mobile Bottom Action Bar -->
+  <nav class="mobile-bottom-bar" aria-label="Quick Actions">
+    <a href="products.html" class="mobile-bar-item active" id="bottomBarProducts">
+      <i class="fas fa-box-open"></i>
+      <span>Products</span>
+    </a>
+    <a href="tel:+94775699694" class="mobile-bar-item" id="bottomBarCall">
+      <i class="fas fa-phone-alt"></i>
+      <span>Call</span>
+    </a>
+    <a href="https://wa.me/94775699694?text=Hello%20GM%20Motors%2C%20I%20would%20like%20to%20inquire%20about%20spare%20parts" target="_blank" rel="noopener" class="mobile-bar-item item-whatsapp" id="bottomBarWhatsApp">
+      <i class="fab fa-whatsapp"></i>
+      <span>WhatsApp</span>
+    </a>
+    <a href="https://maps.app.goo.gl/N1KxEUKqQTb4CfQ67" target="_blank" rel="noopener" class="mobile-bar-item item-directions" id="bottomBarDirections">
+      <i class="fas fa-map-marked-alt"></i>
+      <span>Directions</span>
+    </a>
+  </nav>
+
+  <!-- Desktop Floating WhatsApp Button -->
+  <a href="https://wa.me/94775699694?text=Hello%20GM%20Motors%2C%20I%20would%20like%20to%20inquire%20about%20spare%20parts" target="_blank" rel="noopener" class="whatsapp-float" id="whatsappFloat" aria-label="Chat on WhatsApp">
     <i class="fab fa-whatsapp"></i>
-    <span class="wa-tooltip">Chat on WhatsApp</span>
+    <span class="wa-tooltip">Chat with GM Motors</span>
   </a>
 
   <!-- Back to Top Button -->
@@ -348,12 +377,8 @@
     <i class="fas fa-chevron-up"></i>
   </a>
 
-  <!-- Lightbox Overlay -->
-  <div class="lightbox-overlay">
-    <button class="lightbox-close"><i class="fas fa-times"></i></button>
-    <img src="" alt="Zoomed Image">
-  </div>
-
+  <!-- Core Scripts -->
+  <script src="js/products-data.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/script.js"></script>
 </body>

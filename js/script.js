@@ -1,20 +1,18 @@
-/* ════════════════════════════════════════════════
-   GM Motors — Premium Interactions v2
-   Sidebar, typing, counters, lightbox, lazy load,
-   page transitions, back-to-top, carousel, parallax
-   ════════════════════════════════════════════════ */
+/**
+ * GM Motors — Application Script v3
+ * High-performance mobile UI/UX, instant catalogue search & filtering,
+ * accessible product modal, and context-preserving WhatsApp inquiries.
+ */
 
 document.addEventListener("DOMContentLoaded", function () {
 
-  // ─── Page Loader ───
+  // ─── Immediate Content Display (No Artificial Delays) ───
   const loader = document.querySelector('.page-loader');
   if (loader) {
-    const dismissLoader = () => setTimeout(() => loader.classList.add('loaded'), 500);
-    window.addEventListener('load', dismissLoader);
-    if (document.readyState === 'complete') dismissLoader();
+    loader.classList.add('loaded');
   }
 
-  // ─── Progress Bar (scroll-based) ───
+  // ─── Scroll Progress Bar ───
   const progressBar = document.querySelector('.progress-bar-top');
   if (progressBar) {
     window.addEventListener('scroll', () => {
@@ -25,93 +23,113 @@ document.addEventListener("DOMContentLoaded", function () {
     }, { passive: true });
   }
 
-  // Navbar removed
-
-  // ─── Active Sidebar Link ───
+  // ─── Active Navigation States (Sidebar, Drawer, Bottom Bar) ───
   const currentPage = window.location.pathname.split('/').pop() || 'index.html';
-  const sidebarLinks = document.querySelectorAll('.sidebar-nav a');
-  sidebarLinks.forEach(link => {
+  const navSelectors = '.sidebar-nav a, .mobile-drawer-nav a, .mobile-bottom-bar a';
+  document.querySelectorAll(navSelectors).forEach(link => {
     const href = link.getAttribute('href');
-    if (href && (currentPage === href || (currentPage === '' && href === 'index.html'))) {
+    if (!href) return;
+    const cleanHref = href.split('?')[0];
+    if (currentPage === cleanHref || (currentPage === '' && cleanHref === 'index.html')) {
       link.classList.add('active');
+    } else {
+      link.classList.remove('active');
     }
   });
 
-  // ─── Sidebar — Auto Open/Close on Hover ───
+  // ─── Desktop Sidebar Interactions ───
   const sidebar = document.querySelector('.sidebar');
-
   if (sidebar) {
     let closeTimeout;
-
-    const openSidebar = () => {
+    sidebar.addEventListener('mouseenter', () => {
       clearTimeout(closeTimeout);
       sidebar.classList.add('open');
-    };
-
-    const closeSidebar = () => {
-      closeTimeout = setTimeout(() => {
-        sidebar.classList.remove('open');
-      }, 300); // slight delay to prevent flicker
-    };
-
-    sidebar.addEventListener('mouseenter', openSidebar);
-    sidebar.addEventListener('mouseleave', closeSidebar);
-
-    // Close on escape key
+    });
+    sidebar.addEventListener('mouseleave', () => {
+      closeTimeout = setTimeout(() => sidebar.classList.remove('open'), 250);
+    });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') sidebar.classList.remove('open');
     });
   }
 
-  // ─── Page Transitions ───
-  const pageTransition = document.querySelector('.page-transition');
-  if (pageTransition) {
-    const internalLinks = document.querySelectorAll('a[href$=".html"]:not([target="_blank"])');
-    internalLinks.forEach(link => {
-      link.addEventListener('click', (e) => {
-        const href = link.getAttribute('href');
-        if (href && !href.startsWith('http') && !href.startsWith('#') && !href.startsWith('mailto:') && !href.startsWith('tel:')) {
-          e.preventDefault();
-          pageTransition.classList.add('active');
-          setTimeout(() => {
-            window.location.href = href;
-          }, 350);
-        }
-      });
-    });
+  // ─── Mobile Header & Offcanvas Drawer ───
+  const mobileMenuBtn = document.getElementById('mobileMenuToggle');
+  const mobileDrawer = document.getElementById('mobileDrawer');
+  const mobileDrawerBackdrop = document.getElementById('mobileDrawerBackdrop');
+  const mobileDrawerClose = document.getElementById('mobileDrawerClose');
+
+  function openDrawer() {
+    if (mobileDrawer && mobileDrawerBackdrop) {
+      mobileDrawer.classList.add('active');
+      mobileDrawerBackdrop.classList.add('active');
+      document.body.style.overflow = 'hidden';
+      mobileDrawerClose && mobileDrawerClose.focus();
+    }
   }
 
-  // ─── Scroll Reveal (Intersection Observer) ───
-  const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
-  if (revealEls.length > 0 && 'IntersectionObserver' in window) {
-    const revealObs = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('revealed');
-          revealObs.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-    revealEls.forEach(el => revealObs.observe(el));
+  function closeDrawer() {
+    if (mobileDrawer && mobileDrawerBackdrop) {
+      mobileDrawer.classList.remove('active');
+      mobileDrawerBackdrop.classList.remove('active');
+      document.body.style.overflow = '';
+      mobileMenuBtn && mobileMenuBtn.focus();
+    }
   }
 
-  // ─── Legacy Scroll Reveal ───
-  const legacyEls = document.querySelectorAll('.feature-box, .product-card, .tip-card, .brand-card, .value-card, .testimonial-card, .contact-info-card');
-  if (legacyEls.length > 0 && 'IntersectionObserver' in window) {
-    const legacyObs = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.style.opacity = '1';
-          entry.target.style.transform = 'translateY(0)';
-          legacyObs.unobserve(entry.target);
+  if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', openDrawer);
+  if (mobileDrawerClose) mobileDrawerClose.addEventListener('click', closeDrawer);
+  if (mobileDrawerBackdrop) mobileDrawerBackdrop.addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && mobileDrawer && mobileDrawer.classList.contains('active')) {
+      closeDrawer();
+    }
+  });
+
+  // ─── Real-Time Open/Closed Shop Status (Sri Lanka Time UTC+5:30) ───
+  function updateShopStatus() {
+    const statusEls = document.querySelectorAll('.shop-status-text');
+    if (statusEls.length === 0) return;
+
+    try {
+      const now = new Date();
+      // Format to Sri Lanka timezone
+      const slDateStr = now.toLocaleString("en-US", { timeZone: "Asia/Colombo" });
+      const slDate = new Date(slDateStr);
+      const hours = slDate.getHours();
+      const minutes = slDate.getMinutes();
+      const timeVal = hours + minutes / 60;
+
+      // GM Motors Hours: 8:00 AM (8.0) to 6:30 PM (18.5)
+      const isOpen = timeVal >= 8.0 && timeVal < 18.5;
+
+      statusEls.forEach(el => {
+        if (isOpen) {
+          el.innerHTML = '<span class="mobile-status-dot"></span> Open Today &bull; Closes 6:30 PM';
+          el.closest('.mobile-status-pill')?.classList.remove('closed');
+        } else {
+          el.innerHTML = '<span class="mobile-status-dot" style="background:#f59e0b;"></span> Opens at 8:00 AM';
+          el.closest('.mobile-status-pill')?.classList.add('closed');
         }
       });
-    }, { threshold: 0.05, rootMargin: '0px 0px -30px 0px' });
-    legacyEls.forEach((el, i) => {
-      el.style.opacity = '0';
-      el.style.transform = 'translateY(30px)';
-      el.style.transition = `opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1) ${i * 0.08}s, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) ${i * 0.08}s`;
-      legacyObs.observe(el);
+    } catch (e) {
+      // Fallback
+      statusEls.forEach(el => {
+        el.innerHTML = '<span class="mobile-status-dot"></span> Open Daily &bull; 8am - 6:30pm';
+      });
+    }
+  }
+  updateShopStatus();
+
+  // ─── Back to Top Button ───
+  const backToTop = document.querySelector('.back-to-top');
+  if (backToTop) {
+    window.addEventListener('scroll', () => {
+      backToTop.classList.toggle('visible', window.scrollY > 350);
+    }, { passive: true });
+    backToTop.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   }
 
@@ -125,7 +143,7 @@ document.addEventListener("DOMContentLoaded", function () {
           counterObs.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.5 });
+    }, { threshold: 0.3 });
     counters.forEach(c => counterObs.observe(c));
   }
 
@@ -133,7 +151,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const target = parseInt(el.getAttribute('data-counter'), 10);
     const suffix = el.getAttribute('data-suffix') || '';
     const prefix = el.getAttribute('data-prefix') || '';
-    const duration = 2000;
+    const duration = 1200;
     const start = Date.now();
 
     function update() {
@@ -147,249 +165,345 @@ document.addEventListener("DOMContentLoaded", function () {
     requestAnimationFrame(update);
   }
 
-  // ─── Typing Effect ───
-  const typingEl = document.querySelector('.typing-text');
-  if (typingEl) {
-    const words = (typingEl.getAttribute('data-words') || '').split(',').map(w => w.trim());
-    let wordIndex = 0;
-    let charIndex = 0;
-    let isDeleting = false;
-    let typingSpeed = 100;
+  // ─── Product Catalogue Engine (products.html) ───
+  const catalogGrid = document.getElementById('catalogGrid');
+  const catalogSearch = document.getElementById('catalogSearch');
+  const catalogSearchClear = document.getElementById('catalogSearchClear');
+  const resultsCount = document.getElementById('resultsCount');
+  const clearFiltersBtn = document.getElementById('clearFiltersBtn');
+  const catalogEmptyState = document.getElementById('catalogEmptyState');
 
-    function typeEffect() {
-      if (words.length === 0) return;
-      const current = words[wordIndex];
+  if (catalogGrid && window.GM_DATA) {
+    const { PRODUCTS, CATEGORIES, TRACTOR_MODELS, BRANDS, buildWhatsAppUrl, filterProducts } = window.GM_DATA;
 
-      if (isDeleting) {
-        typingEl.textContent = current.substring(0, charIndex - 1);
-        charIndex--;
-        typingSpeed = 50;
-      } else {
-        typingEl.textContent = current.substring(0, charIndex + 1);
-        charIndex++;
-        typingSpeed = 100;
-      }
-
-      if (!isDeleting && charIndex === current.length) {
-        typingSpeed = 2000; // pause at end
-        isDeleting = true;
-      } else if (isDeleting && charIndex === 0) {
-        isDeleting = false;
-        wordIndex = (wordIndex + 1) % words.length;
-        typingSpeed = 400; // pause before next word
-      }
-
-      setTimeout(typeEffect, typingSpeed);
-    }
-    setTimeout(typeEffect, 1000);
-  }
-
-  // ─── Product Filter ───
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  const productItems = document.querySelectorAll('.product-item');
-  if (filterBtns.length > 0) {
-    filterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const filter = btn.dataset.filter;
-        productItems.forEach(item => {
-          if (filter === 'all' || item.dataset.category === filter) {
-            item.style.opacity = '0';
-            item.style.transform = 'scale(0.95) translateY(10px)';
-            item.style.display = '';
-            requestAnimationFrame(() => {
-              requestAnimationFrame(() => {
-                item.style.transition = 'opacity 0.4s cubic-bezier(0.16,1,0.3,1), transform 0.4s cubic-bezier(0.16,1,0.3,1)';
-                item.style.opacity = '1';
-                item.style.transform = 'scale(1) translateY(0)';
-              });
-            });
-          } else {
-            item.style.transition = 'opacity 0.2s, transform 0.2s';
-            item.style.opacity = '0';
-            item.style.transform = 'scale(0.95)';
-            setTimeout(() => { item.style.display = 'none'; }, 200);
-          }
-        });
-      });
-    });
-  }
-
-  // ─── Image Lightbox ───
-  const lightbox = document.querySelector('.lightbox-overlay');
-  const lightboxImg = lightbox ? lightbox.querySelector('img') : null;
-  const lightboxClose = lightbox ? lightbox.querySelector('.lightbox-close') : null;
-
-  if (lightbox && lightboxImg) {
-    // Attach to all product card images
-    document.querySelectorAll('.card-img-wrapper img').forEach(img => {
-      img.style.cursor = 'zoom-in';
-      img.addEventListener('click', () => {
-        lightboxImg.src = img.src;
-        lightboxImg.alt = img.alt;
-        lightbox.classList.add('active');
-        document.body.style.overflow = 'hidden';
-      });
-    });
-
-    const closeLightbox = () => {
-      lightbox.classList.remove('active');
-      document.body.style.overflow = '';
+    // Read initial filters from URL query parameters
+    const urlParams = new URLSearchParams(window.location.search);
+    let state = {
+      query: urlParams.get('q') || '',
+      category: urlParams.get('category') || 'all',
+      model: urlParams.get('model') || 'all',
+      brand: urlParams.get('brand') || 'all'
     };
 
-    lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox) closeLightbox();
-    });
-    if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeLightbox();
-    });
-  }
+    if (catalogSearch && state.query) {
+      catalogSearch.value = state.query;
+      catalogSearchClear && catalogSearchClear.classList.add('visible');
+    }
 
-  // ─── Lazy Loading Images ───
-  const lazyImages = document.querySelectorAll('img.lazy');
-  if (lazyImages.length > 0 && 'IntersectionObserver' in window) {
-    const lazyObs = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const img = entry.target;
-          const src = img.getAttribute('data-src');
-          if (src) {
-            img.src = src;
-            img.addEventListener('load', () => img.classList.add('loaded'));
-            img.removeAttribute('data-src');
-          }
-          lazyObs.unobserve(img);
+    // Render filter pills
+    const categoryPillsContainer = document.getElementById('categoryPills');
+    if (categoryPillsContainer) {
+      categoryPillsContainer.innerHTML = `
+        <button type="button" class="pill-btn ${state.category === 'all' ? 'active' : ''}" data-cat="all">All Categories</button>
+        ${CATEGORIES.map(c => `
+          <button type="button" class="pill-btn ${state.category === c.id ? 'active' : ''}" data-cat="${c.id}">
+            <i class="fas ${c.icon}"></i> ${c.name}
+          </button>
+        `).join('')}
+      `;
+
+      categoryPillsContainer.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-cat]');
+        if (!btn) return;
+        state.category = btn.getAttribute('data-cat');
+        categoryPillsContainer.querySelectorAll('.pill-btn').forEach(b => b.classList.toggle('active', b === btn));
+        syncUrlAndRender();
+      });
+    }
+
+    const modelPillsContainer = document.getElementById('modelPills');
+    if (modelPillsContainer) {
+      modelPillsContainer.innerHTML = `
+        <button type="button" class="pill-btn ${state.model === 'all' ? 'active' : ''}" data-model="all">All Models</button>
+        ${TRACTOR_MODELS.map(m => `
+          <button type="button" class="pill-btn ${state.model.toLowerCase() === m.name.toLowerCase() ? 'active' : ''}" data-model="${m.name}">
+            <i class="fas fa-tractor"></i> ${m.name}
+          </button>
+        `).join('')}
+      `;
+
+      modelPillsContainer.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-model]');
+        if (!btn) return;
+        state.model = btn.getAttribute('data-model');
+        modelPillsContainer.querySelectorAll('.pill-btn').forEach(b => b.classList.toggle('active', b === btn));
+        syncUrlAndRender();
+      });
+    }
+
+    // Search input handler
+    if (catalogSearch) {
+      catalogSearch.addEventListener('input', (e) => {
+        state.query = e.target.value.trim();
+        if (catalogSearchClear) {
+          catalogSearchClear.classList.toggle('visible', state.query.length > 0);
         }
+        syncUrlAndRender();
       });
-    }, { rootMargin: '100px' });
-    lazyImages.forEach(img => lazyObs.observe(img));
+    }
+
+    if (catalogSearchClear) {
+      catalogSearchClear.addEventListener('click', () => {
+        catalogSearch.value = '';
+        state.query = '';
+        catalogSearchClear.classList.remove('visible');
+        catalogSearch.focus();
+        syncUrlAndRender();
+      });
+    }
+
+    if (clearFiltersBtn) {
+      clearFiltersBtn.addEventListener('click', () => {
+        state.query = '';
+        state.category = 'all';
+        state.model = 'all';
+        state.brand = 'all';
+        if (catalogSearch) catalogSearch.value = '';
+        if (catalogSearchClear) catalogSearchClear.classList.remove('visible');
+        categoryPillsContainer?.querySelectorAll('.pill-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-cat') === 'all'));
+        modelPillsContainer?.querySelectorAll('.pill-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-model') === 'all'));
+        syncUrlAndRender();
+      });
+    }
+
+    function syncUrlAndRender() {
+      // Update browser URL without reload
+      const newParams = new URLSearchParams();
+      if (state.query) newParams.set('q', state.query);
+      if (state.category && state.category !== 'all') newParams.set('category', state.category);
+      if (state.model && state.model !== 'all') newParams.set('model', state.model);
+      if (state.brand && state.brand !== 'all') newParams.set('brand', state.brand);
+
+      const newUrl = window.location.pathname + (newParams.toString() ? '?' + newParams.toString() : '');
+      window.history.replaceState({}, '', newUrl);
+
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const filtered = filterProducts(state.query, state.category, state.model, state.brand);
+
+      if (resultsCount) {
+        resultsCount.textContent = `Showing ${filtered.length} of ${PRODUCTS.length} parts`;
+      }
+
+      if (filtered.length === 0) {
+        catalogGrid.innerHTML = '';
+        if (catalogEmptyState) {
+          catalogEmptyState.style.display = 'block';
+          const emptySearchQuery = document.getElementById('emptySearchQuery');
+          if (emptySearchQuery) emptySearchQuery.textContent = state.query ? `"${state.query}"` : 'selected filters';
+          const emptyWaBtn = document.getElementById('emptyWaBtn');
+          if (emptyWaBtn) {
+            emptyWaBtn.href = buildWhatsAppUrl({ searchQuery: state.query, selectedModel: state.model !== 'all' ? state.model : null });
+          }
+        }
+        return;
+      }
+
+      if (catalogEmptyState) catalogEmptyState.style.display = 'none';
+
+      catalogGrid.innerHTML = filtered.map(item => {
+        const inStock = item.availabilityStatus === "In Stock";
+        const waUrl = buildWhatsAppUrl({
+          product: item,
+          selectedModel: state.model !== 'all' ? state.model : (item.compatibleModels[0] || null)
+        });
+
+        return `
+          <div class="col-lg-4 col-md-6 col-12 mb-4">
+            <article class="product-card" data-id="${item.id}">
+              <div class="product-card-img-box" tabindex="0" role="button" aria-label="View details and photo for ${item.name}" onclick="openProductModal('${item.id}')">
+                <img src="${item.image}" alt="${item.name} – GM Motors Hikkaduwa" loading="lazy">
+                <div class="product-zoom-hint"><i class="fas fa-search-plus me-1"></i> View Specs</div>
+              </div>
+              <div class="product-card-body">
+                <div class="product-badges">
+                  <span class="product-brand-tag">${item.brand}</span>
+                  <span class="product-origin-tag">${item.classification || item.origin}</span>
+                </div>
+                <h3 class="product-card-title">${item.name}</h3>
+                ${item.code ? `<div class="product-card-code">Part / Code: ${item.code}</div>` : ''}
+                <div class="product-card-models">
+                  <strong>Fits:</strong> ${item.compatibleModels.join(' &bull; ')}
+                </div>
+                <p class="product-card-desc">${item.description}</p>
+                <div class="product-availability-row">
+                  <span class="stock-pill ${inStock ? 'in-stock' : 'confirm'}">
+                    <i class="fas ${inStock ? 'fa-check-circle' : 'fa-clock'}"></i>
+                    ${item.availabilityStatus}
+                  </span>
+                  <span class="text-muted small">${item.availabilityNote || 'Hikkaduwa Shop'}</span>
+                </div>
+                <div class="product-card-actions">
+                  <a href="${waUrl}" target="_blank" rel="noopener" class="btn-inquire-wa" aria-label="Ask price and availability for ${item.name} on WhatsApp">
+                    <i class="fab fa-whatsapp"></i> Ask Price &amp; Stock
+                  </a>
+                  <button type="button" class="btn-view-details" onclick="openProductModal('${item.id}')" aria-label="View specifications for ${item.name}">
+                    <i class="fas fa-info-circle me-1"></i> Specs
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Initial render
+    renderCatalog();
+
+    // Check if URL has ?id= to open specific product modal directly
+    const directId = urlParams.get('id');
+    if (directId) {
+      setTimeout(() => openProductModal(directId), 200);
+    }
   }
 
-  // ─── Back to Top Button ───
-  const backToTop = document.querySelector('.back-to-top');
-  if (backToTop) {
-    window.addEventListener('scroll', () => {
-      backToTop.classList.toggle('visible', window.scrollY > 400);
-    }, { passive: true });
+  // ─── Accessible Product Modal / Dialog ───
+  const productModalBackdrop = document.getElementById('productModal');
+  const productModalClose = document.getElementById('productModalClose');
+  let lastFocusedTrigger = null;
 
-    backToTop.addEventListener('click', (e) => {
-      e.preventDefault();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+  window.openProductModal = function (productId) {
+    if (!window.GM_DATA || !productModalBackdrop) return;
+    const product = window.GM_DATA.PRODUCTS.find(p => p.id === productId);
+    if (!product) return;
+
+    lastFocusedTrigger = document.activeElement;
+
+    document.getElementById('modalTitle').textContent = product.name;
+    document.getElementById('modalSinhala').textContent = product.sinhalaName ? `(${product.sinhalaName})` : '';
+    document.getElementById('modalBrand').textContent = product.brand;
+    document.getElementById('modalOrigin').textContent = product.origin || 'Japan / Genuine';
+    document.getElementById('modalCode').textContent = product.code || 'Standard Specification';
+    document.getElementById('modalModels').textContent = product.compatibleModels.join(', ');
+    document.getElementById('modalDesc').textContent = product.description;
+
+    const imgContainer = document.getElementById('modalImgContainer');
+    const modalImg = document.getElementById('modalImg');
+    if (modalImg) {
+      modalImg.src = product.image;
+      modalImg.alt = product.name;
+      imgContainer.classList.remove('zoomed');
+    }
+
+    // Specifications row
+    const specsContainer = document.getElementById('modalSpecs');
+    if (specsContainer) {
+      let specHtml = '';
+      if (product.dimensions && product.dimensions.inner_mm) {
+        specHtml += `<tr><th>Inner Diameter (ID)</th><td>${product.dimensions.inner_mm} mm</td></tr>`;
+        specHtml += `<tr><th>Outer Diameter (OD)</th><td>${product.dimensions.outer_mm} mm</td></tr>`;
+        specHtml += `<tr><th>Thickness / Width</th><td>${product.dimensions.width_mm} mm</td></tr>`;
+      } else if (product.dimensions && product.dimensions.spec) {
+        specHtml += `<tr><th>Specifications</th><td>${product.dimensions.spec}</td></tr>`;
+      } else if (product.dimensions && product.dimensions.profile) {
+        specHtml += `<tr><th>Profile &amp; Size</th><td>${product.dimensions.profile} / ${product.dimensions.lengthCode}</td></tr>`;
+      }
+      specHtml += `<tr><th>Availability</th><td><strong style="color: ${product.availabilityStatus === 'In Stock' ? 'var(--success)' : 'var(--warning)'}">${product.availabilityStatus}</strong> &ndash; ${product.availabilityNote || 'Confirm for your exact machinery'}</td></tr>`;
+      specHtml += `<tr><th>Shop Location</th><td>Fourway Junction, Hikkaluwa East, Hikkaduwa</td></tr>`;
+      specsContainer.innerHTML = specHtml;
+    }
+
+    // WhatsApp CTA button inside modal
+    const modalWaBtn = document.getElementById('modalWaBtn');
+    if (modalWaBtn) {
+      modalWaBtn.href = window.GM_DATA.buildWhatsAppUrl({ product: product });
+    }
+
+    productModalBackdrop.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    productModalClose && productModalClose.focus();
+  };
+
+  function closeProductModal() {
+    if (productModalBackdrop) {
+      productModalBackdrop.classList.remove('active');
+      document.body.style.overflow = '';
+      if (lastFocusedTrigger) lastFocusedTrigger.focus();
+    }
+  }
+
+  if (productModalClose) productModalClose.addEventListener('click', closeProductModal);
+  if (productModalBackdrop) {
+    productModalBackdrop.addEventListener('click', (e) => {
+      if (e.target === productModalBackdrop) closeProductModal();
     });
   }
 
-  // ─── Testimonials Carousel ───
-  const track = document.querySelector('.testimonial-track');
-  const dots = document.querySelectorAll('.carousel-dot');
-  if (track && dots.length > 0) {
-    let currentSlide = 0;
-    const totalSlides = dots.length;
-    let autoPlayInterval;
-
-    function goToSlide(index) {
-      currentSlide = index;
-      track.style.transform = `translateX(-${currentSlide * 100}%)`;
-      dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
-    }
-
-    dots.forEach((dot, i) => {
-      dot.addEventListener('click', () => {
-        goToSlide(i);
-        resetAutoPlay();
-      });
+  // Toggle Zoom on modal image click
+  const modalImgContainer = document.getElementById('modalImgContainer');
+  if (modalImgContainer) {
+    modalImgContainer.addEventListener('click', () => {
+      modalImgContainer.classList.toggle('zoomed');
     });
-
-    function nextSlide() {
-      goToSlide((currentSlide + 1) % totalSlides);
-    }
-
-    function resetAutoPlay() {
-      clearInterval(autoPlayInterval);
-      autoPlayInterval = setInterval(nextSlide, 5000);
-    }
-
-    resetAutoPlay();
   }
 
-  // ─── Contact Form → WhatsApp ───
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && productModalBackdrop && productModalBackdrop.classList.contains('active')) {
+      closeProductModal();
+    }
+  });
+
+  // ─── Contact Page Enhancements (contact.html) ───
   const contactForm = document.getElementById("contactForm");
   if (contactForm) {
+    // Parse query params to prefill from catalogue inquiries
+    const urlParams = new URLSearchParams(window.location.search);
+    const prefillProduct = urlParams.get('product') || '';
+    const prefillModel = urlParams.get('model') || '';
+    const prefillCode = urlParams.get('code') || '';
+
+    const subjectInput = document.getElementById("subject");
+    const messageInput = document.getElementById("message");
+
+    if (subjectInput && prefillProduct) {
+      subjectInput.value = prefillProduct + (prefillCode ? ` (${prefillCode})` : '');
+    }
+    if (messageInput && prefillProduct) {
+      let msg = `Hello GM Motors, I would like to check price and availability for ${prefillProduct}`;
+      if (prefillModel) msg += ` for tractor model ${prefillModel}`;
+      msg += `. Please let me know if it is currently in stock at the Hikkaduwa shop.`;
+      messageInput.value = msg;
+    }
+
     contactForm.addEventListener("submit", function (e) {
       e.preventDefault();
-      const name = document.getElementById("name").value.trim();
-      const phone = document.getElementById("phone").value.trim();
-      const subject = document.getElementById("subject").value.trim();
-      const message = document.getElementById("message").value.trim();
+      const name = document.getElementById("name") ? document.getElementById("name").value.trim() : '';
+      const phone = document.getElementById("phone") ? document.getElementById("phone").value.trim() : '';
+      const subject = subjectInput ? subjectInput.value.trim() : '';
+      const message = messageInput ? messageInput.value.trim() : '';
 
-      const waText = `*New Inquiry – GM Motors Website*\n\n*Name:* ${name}\n*Phone / WhatsApp:* ${phone}\n*Subject:* ${subject}\n\n*Message:*\n${message}`;
+      let waText = `*Inquiry – GM Motors Website*\n\n`;
+      if (name) waText += `*Name:* ${name}\n`;
+      if (phone) waText += `*Phone:* ${phone}\n`;
+      if (subject) waText += `*Part / Machine:* ${subject}\n`;
+      if (message) waText += `*Message:* ${message}\n\n`;
+      waText += `(Sent via GM Motors Website &ndash; Hikkaduwa)`;
+
       const submitBtn = contactForm.querySelector('button[type="submit"]');
-      submitBtn.innerHTML = '<i class="fab fa-whatsapp me-2"></i>Opening WhatsApp...';
+      const origText = submitBtn.innerHTML;
+      submitBtn.innerHTML = '<i class="fab fa-whatsapp me-2"></i>Opening WhatsApp with your inquiry...';
       submitBtn.disabled = true;
-      submitBtn.style.opacity = '0.7';
 
       window.open("https://wa.me/94775699694?text=" + encodeURIComponent(waText), "_blank");
 
       setTimeout(() => {
-        submitBtn.innerHTML = '<i class="fab fa-whatsapp me-2"></i>Send via WhatsApp';
+        submitBtn.innerHTML = origText;
         submitBtn.disabled = false;
-        submitBtn.style.opacity = '1';
-        contactForm.reset();
-      }, 3000);
+      }, 2500);
     });
   }
 
-  // ─── Smooth Scroll for Anchors ───
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-      const target = document.querySelector(this.getAttribute('href'));
-      if (target) {
-        e.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
+  // Direct Photo Inquiry button
+  const photoInquiryBtn = document.getElementById('photoInquiryBtn');
+  if (photoInquiryBtn) {
+    photoInquiryBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const text = "Hello GM Motors, I need help identifying a spare part for my tractor. I will send a photo in this chat.";
+      window.open("https://wa.me/94775699694?text=" + encodeURIComponent(text), "_blank");
     });
-  });
-
-  // ─── 3D Tilt on Product Cards (Desktop) ───
-  if (window.matchMedia('(hover: hover)').matches) {
-    document.querySelectorAll('.product-card').forEach(card => {
-      card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width;
-        const y = (e.clientY - rect.top) / rect.height;
-        card.style.transform = `perspective(800px) rotateX(${(y - 0.5) * 6}deg) rotateY(${(x - 0.5) * -6}deg) translateY(-10px)`;
-      });
-      card.addEventListener('mouseleave', () => {
-        card.style.transform = '';
-        card.style.transition = 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)';
-      });
-      card.addEventListener('mouseenter', () => { card.style.transition = 'none'; });
-    });
-  }
-
-  // ─── Parallax Hero ───
-  const heroSection = document.querySelector('.hero-section');
-  if (heroSection) {
-    window.addEventListener('scroll', () => {
-      const scrolled = window.scrollY;
-      if (scrolled < window.innerHeight) {
-        const content = heroSection.querySelector('.container');
-        if (content) {
-          content.style.transform = `translateY(${scrolled * 0.15}px)`;
-          content.style.opacity = 1 - (scrolled / (window.innerHeight * 0.8));
-        }
-      }
-    }, { passive: true });
-  }
-
-  // ─── Scroll Indicator Hide ───
-  const scrollIndicator = document.querySelector('.scroll-indicator');
-  if (scrollIndicator) {
-    window.addEventListener('scroll', () => {
-      scrollIndicator.style.opacity = window.scrollY > 100 ? '0' : '0.6';
-      scrollIndicator.style.transform = window.scrollY > 100 ? 'translateX(-50%) translateY(20px)' : 'translateX(-50%) translateY(0)';
-    }, { passive: true });
   }
 
 });
