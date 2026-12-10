@@ -1,45 +1,35 @@
 /**
  * GM Motors — Central Product & Catalogue Data
  * Verified Sri Lankan Hand Tractor & Agricultural Machinery Spare Parts
- * Location: Fourway Junction, Hikkaluwa East, Hikkaduwa
+ * Location: Fourway Junction, Hikkaduwa East, Hikkaduwa
  * Phone / WhatsApp: 0775699694 / +94775699694
  */
 
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) {
-    module.exports = factory();
+    module.exports = factory(require('./shop-info.js'));
   } else {
-    root.GM_DATA = factory();
+    root.GM_DATA = factory(root.GM_SHOP_INFO);
   }
-}(typeof self !== 'undefined' ? self : this, function () {
+}(typeof self !== 'undefined' ? self : this, function (shopInfo) {
 
-  const BUSINESS_INFO = {
-    name: "GM Motors",
+  const BUSINESS_INFO = Object.assign({}, shopInfo, {
     tagline: "Tractor Spare Parts – Since 1997",
-    phoneDisplay: "0775699694",
-    phoneTel: "+94775699694",
-    whatsappNumber: "94775699694",
-    email: "samudu104@gmail.com",
-    address: {
-      junction: "Fourway Junction",
-      locality: "Hikkaluwa East",
-      city: "Hikkaduwa",
-      country: "Sri Lanka",
-      full: "GM Motors, Fourway Junction, Hikkaluwa East, Hikkaduwa, Sri Lanka"
-    },
-    hours: "8:00 AM – 6:30 PM (Daily)",
-    mapsUrl: "https://maps.app.goo.gl/N1KxEUKqQTb4CfQ67",
-    mapsEmbedUrl: "https://maps.google.com/maps?q=6.1414084,80.1355102+(GM+Motors)&t=&z=16&ie=UTF8&iwloc=B&output=embed",
+    address: (() => {
+      const [junction, locality, city, region, country] = shopInfo.address.split(', ');
+      return { junction, locality, city, region, country, full: shopInfo.address };
+    })(),
+    hours: shopInfo.openingHours + " (Daily)",
     productionUrl: "https://gmmotors04.netlify.app"
-  };
+  });
 
   const CATEGORIES = [
-    { id: "bearings", name: "Bearings", sinhala: "බෙයාරින්", icon: "fa-circle-notch", desc: "High-precision ball & roller bearings for tractors & machinery" },
+    { id: "bearings", name: "Bearings & Racers", sinhala: "බෙයාරින්", icon: "fa-circle-notch", desc: "High-precision ball & roller bearings for tractors & machinery" },
     { id: "belts", name: "Drive Belts", sinhala: "ඩ්‍රයිව් බෙල්ට්", icon: "fa-infinity", desc: "Heavy-duty V-belts and agricultural transmission belts" },
     { id: "fasteners", name: "Bolts & Nuts", sinhala: "ඇණ සහ නට්", icon: "fa-screwdriver", desc: "High-tensile & stainless steel bolts resistant to mud and water" },
     { id: "seals", name: "Oil Seals", sinhala: "ඔයිල් සීල්", icon: "fa-ring", desc: "Leak-proof rotary oil seals in standard metric dimensions" },
     { id: "tractor", name: "Tractor Parts", sinhala: "ට්‍රැක්ටර් අමතර කොටස්", icon: "fa-tractor", desc: "Blades, cables, clutches & attachments for walking tractors" },
-    { id: "engine", name: "Engine Parts", sinhala: "එන්ජින් කොටස්", icon: "fa-cogs", desc: "Piston rings, gaskets, filters & diesel engine components" },
+    { id: "engine", name: "Engine & Rings", sinhala: "එන්ජින් කොටස්", icon: "fa-cogs", desc: "Piston rings, gaskets, filters & diesel engine components" },
     { id: "kubota", name: "KUBOTA Parts", sinhala: "කුබෝටා කොටස්", icon: "fa-wrench", desc: "Genuine & compatible parts for Kubota hand tractors & engines" }
   ];
 
@@ -48,13 +38,21 @@
     { id: "k75", name: "K75", desc: "K75 Walking Two-Wheel Tractor" },
     { id: "er50", name: "ER50", desc: "ER50 Two-Wheel Agricultural Tractor" },
     { id: "er65", name: "ER65", desc: "ER65 Two-Wheel Agricultural Tractor" },
+    { id: "er70", name: "ER70", desc: "ER70 Two-Wheel Agricultural Tractor" },
     { id: "landmaster", name: "Landmaster", desc: "Landmaster Rotary & Walking Cultivators" },
-    { id: "kubota105", name: "Kubota 105", desc: "Kubota 105 Series Agricultural Machinery" }
+    { id: "kubota105", name: "Kubota 105", desc: "Kubota 105 Series Agricultural Machinery" },
+    { id: "sifang", name: "Sifang", desc: "GN-12 / S195 / S1110 diesel hand tractor models" },
+    { id: "yanmar", name: "Yanmar", desc: "Yanmar agricultural machinery" },
+    { id: "k7-k8", name: "K7 / K8", desc: "K7 and K8 hand tractor models" },
+    { id: "rv80", name: "RV80", desc: "RV80 hand tractor model" },
+    { id: "ts70", name: "TS70", desc: "TS70 hand tractor model" },
+    { id: "laural", name: "Laural", desc: "Laural agricultural machinery" }
   ];
 
   const BRANDS = [
     { id: "ntn", name: "NTN", origin: "Japan", highlight: "Original Japan Precision Bearings" },
     { id: "nsk", name: "NSK", origin: "Japan", highlight: "Original Japan Industrial & Agri Bearings" },
+    { id: "koyo", name: "Koyo", origin: "Japan", highlight: "Japanese precision bearings" },
     { id: "fbj", name: "FBJ", origin: "Vietnam", highlight: "Durable Cost-Effective Agricultural Bearings" },
     { id: "kubota", name: "KUBOTA", origin: "Japan", highlight: "Genuine & Compatible Tractor & Engine Spares" },
     { id: "npr", name: "NPR", origin: "Japan", highlight: "Original Japan Precision Piston Ring Sets" },
@@ -183,7 +181,7 @@
         profile: "A-Section",
         lengthCode: "40"
       },
-      image: "images/sl_belts.png",
+      image: "images/mitsuboshi-drive-belts.jpeg",
       description: "Original Mitsuboshi / Bando reinforced rubber drive belt engineered to maintain proper tension without stretching under intense agricultural workloads.",
       availabilityStatus: "In Stock",
       availabilityNote: "Full range of A, B, and FM belt sizes available in store.",
@@ -259,7 +257,7 @@
       dimensions: {
         spec: "Precision Single-Cylinder Diesel Specs"
       },
-      image: "images/sl_agri_parts.png",
+      image: "images/cylinder-liner-set-em185.jpeg",
       description: "Original Japan NPR piston ring sets providing maximum compression, low oil blow-by, and reliable cylinder protection for tractor diesel engines.",
       availabilityStatus: "In Stock",
       availabilityNote: "Standard and oversize sizes available. Confirm bore size.",
@@ -278,7 +276,7 @@
       dimensions: {
         spec: "OEM Specifications"
       },
-      image: "images/sl_agri_parts.png",
+      image: "images/kubota-engine-spares.jpeg",
       description: "Gaskets, oil filters, diesel filters, injection nozzles, and hydraulic seals specifically for Kubota agricultural machinery and walking tractors.",
       availabilityStatus: "Confirm Availability",
       availabilityNote: "Provide your engine model number for exact match.",

@@ -5,6 +5,30 @@
  */
 
 document.addEventListener("DOMContentLoaded", function () {
+  const shopInfo = window.GM_SHOP_INFO || {};
+
+  const correctSinhalaTractorEnding = "\u0da7\u0dbb\u0dca";
+  document.querySelectorAll('[lang="si"]').forEach(element => {
+    element.textContent = element.textContent.replace(/\u0a1f\u0a30/g, correctSinhalaTractorEnding);
+  });
+
+  if (shopInfo.phoneTel) document.querySelectorAll('a[href^="tel:"]').forEach(link => {
+    link.href = `tel:${shopInfo.phoneTel}`;
+    if (link.textContent.replace(/\D/g, '') === shopInfo.whatsappNumber) link.textContent = shopInfo.phoneDisplay;
+  });
+  if (shopInfo.email) document.querySelectorAll('a[href^="mailto:"]').forEach(link => { link.href = `mailto:${shopInfo.email}`; });
+  if (shopInfo.mapsUrl) document.querySelectorAll('a[href*="maps.app.goo.gl"]').forEach(link => { link.href = shopInfo.mapsUrl; });
+  if (shopInfo.whatsappNumber) {
+    document.querySelectorAll('a[href*="wa.me/"]').forEach(link => {
+      const linkUrl = new URL(link.href);
+      linkUrl.pathname = `/${shopInfo.whatsappNumber}`;
+      link.href = linkUrl.toString();
+    });
+  }
+  document.querySelectorAll('.shop-address').forEach(el => { el.textContent = shopInfo.address || el.textContent; });
+  document.querySelectorAll('.shop-hours').forEach(el => { el.textContent = `${shopInfo.openingHours || ''} (Daily)`; });
+  document.querySelectorAll('.shop-phone').forEach(el => { el.textContent = shopInfo.phoneDisplay || el.textContent; });
+  if (shopInfo.mapsEmbedUrl) document.querySelectorAll('iframe[src*="maps.google.com/maps"]').forEach(frame => { frame.src = shopInfo.mapsEmbedUrl; });
 
   // ─── Immediate Content Display (No Artificial Delays) ───
   const loader = document.querySelector('.page-loader');
@@ -89,7 +113,8 @@ document.addEventListener("DOMContentLoaded", function () {
   // ─── Real-Time Open/Closed Shop Status (Sri Lanka Time UTC+5:30) ───
   function updateShopStatus() {
     const statusEls = document.querySelectorAll('.shop-status-text');
-    if (statusEls.length === 0) return;
+    const navStatus = document.querySelector('.nav-status');
+    if (statusEls.length === 0 && !navStatus) return;
 
     try {
       const now = new Date();
@@ -101,22 +126,27 @@ document.addEventListener("DOMContentLoaded", function () {
       const timeVal = hours + minutes / 60;
 
       // GM Motors Hours: 8:00 AM (8.0) to 6:30 PM (18.5)
-      const isOpen = timeVal >= 8.0 && timeVal < 18.5;
+      const isOpen = timeVal >= (shopInfo.opensAtHour || 8) && timeVal < (shopInfo.closesAtHour || 18.5);
 
       statusEls.forEach(el => {
         if (isOpen) {
-          el.innerHTML = '<span class="mobile-status-dot"></span> Open Today &bull; Closes 6:30 PM';
+          el.innerHTML = `<span class="mobile-status-dot"></span> Open Today &bull; Closes ${shopInfo.openingHours?.split('–')[1]?.trim() || '6:30 PM'}`;
           el.closest('.mobile-status-pill')?.classList.remove('closed');
         } else {
-          el.innerHTML = '<span class="mobile-status-dot" style="background:#f59e0b;"></span> Opens at 8:00 AM';
+          el.innerHTML = `<span class="mobile-status-dot" style="background:#f59e0b;"></span> Opens at ${shopInfo.openingHours?.split('–')[0]?.trim() || '8:00 AM'}`;
           el.closest('.mobile-status-pill')?.classList.add('closed');
         }
       });
+      if (navStatus) {
+        navStatus.textContent = isOpen ? 'Open Now • Closes 6:30 PM' : 'Closed Now • Opens 8:00 AM';
+        navStatus.classList.toggle('closed', !isOpen);
+      }
     } catch (e) {
       // Fallback
       statusEls.forEach(el => {
-        el.innerHTML = '<span class="mobile-status-dot"></span> Open Daily &bull; 8am - 6:30pm';
+        el.textContent = `Open Daily · ${shopInfo.openingHours || '8:00 AM – 6:30 PM'}`;
       });
+      if (navStatus) navStatus.textContent = 'Open Daily';
     }
   }
   updateShopStatus();
@@ -131,38 +161,6 @@ document.addEventListener("DOMContentLoaded", function () {
       e.preventDefault();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
-  }
-
-  // ─── Animated Counters ───
-  const counters = document.querySelectorAll('[data-counter]');
-  if (counters.length > 0 && 'IntersectionObserver' in window) {
-    const counterObs = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          animateCounter(entry.target);
-          counterObs.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.3 });
-    counters.forEach(c => counterObs.observe(c));
-  }
-
-  function animateCounter(el) {
-    const target = parseInt(el.getAttribute('data-counter'), 10);
-    const suffix = el.getAttribute('data-suffix') || '';
-    const prefix = el.getAttribute('data-prefix') || '';
-    const duration = 1200;
-    const start = Date.now();
-
-    function update() {
-      const progress = Math.min((Date.now() - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      const current = Math.floor(target * eased);
-      el.textContent = prefix + current.toLocaleString() + suffix;
-      if (progress < 1) requestAnimationFrame(update);
-      else el.textContent = prefix + target.toLocaleString() + suffix;
-    }
-    requestAnimationFrame(update);
   }
 
   // ─── Product Catalogue Engine (products.html) ───
@@ -305,6 +303,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
       catalogGrid.innerHTML = filtered.map(item => {
         const inStock = item.availabilityStatus === "In Stock";
+        const categoryName = CATEGORIES.find(category => category.id === item.category)?.name || item.category;
+        let originClass = '';
+        if (/vietnam/i.test(item.origin)) originClass = 'origin-vietnam';
+        else if (/japan/i.test(item.origin)) originClass = 'origin-japan';
         const waUrl = buildWhatsAppUrl({
           product: item,
           selectedModel: state.model !== 'all' ? state.model : (item.compatibleModels[0] || null)
@@ -319,14 +321,13 @@ document.addEventListener("DOMContentLoaded", function () {
               </div>
               <div class="product-card-body">
                 <div class="product-badges">
+                  <span class="product-category-tag">${categoryName}</span>
                   <span class="product-brand-tag">${item.brand}</span>
-                  <span class="product-origin-tag">${item.classification || item.origin}</span>
+                  <span class="product-origin-tag ${originClass}">${item.origin}</span>
                 </div>
                 <h3 class="product-card-title">${item.name}</h3>
                 ${item.code ? `<div class="product-card-code">Part / Code: ${item.code}</div>` : ''}
-                <div class="product-card-models">
-                  <strong>Fits:</strong> ${item.compatibleModels.join(' &bull; ')}
-                </div>
+                <div class="product-card-models"><strong>Fits:</strong> ${item.compatibleModels.map(model => `<span class="model-chip">${model}</span>`).join(' ')}</div>
                 <p class="product-card-desc">${item.description}</p>
                 <div class="product-availability-row">
                   <span class="stock-pill ${inStock ? 'in-stock' : 'confirm'}">
@@ -337,7 +338,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 </div>
                 <div class="product-card-actions">
                   <a href="${waUrl}" target="_blank" rel="noopener" class="btn-inquire-wa" aria-label="Ask price and availability for ${item.name} on WhatsApp">
-                    <i class="fab fa-whatsapp"></i> Ask Price &amp; Stock
+                    <i class="fab fa-whatsapp"></i> Inquire on WhatsApp
                   </a>
                   <button type="button" class="btn-view-details" onclick="openProductModal('${item.id}')" aria-label="View specifications for ${item.name}">
                     <i class="fas fa-info-circle me-1"></i> Specs
@@ -402,7 +403,7 @@ document.addEventListener("DOMContentLoaded", function () {
         specHtml += `<tr><th>Profile &amp; Size</th><td>${product.dimensions.profile} / ${product.dimensions.lengthCode}</td></tr>`;
       }
       specHtml += `<tr><th>Availability</th><td><strong style="color: ${product.availabilityStatus === 'In Stock' ? 'var(--success)' : 'var(--warning)'}">${product.availabilityStatus}</strong> &ndash; ${product.availabilityNote || 'Confirm for your exact machinery'}</td></tr>`;
-      specHtml += `<tr><th>Shop Location</th><td>Fourway Junction, Hikkaluwa East, Hikkaduwa</td></tr>`;
+      specHtml += `<tr><th>Shop Location</th><td>${shopInfo.address || 'Fourway Junction, Hikkaduwa East, Hikkaduwa, Sri Lanka'}</td></tr>`;
       specsContainer.innerHTML = specHtml;
     }
 
@@ -457,10 +458,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const subjectInput = document.getElementById("subject");
     const messageInput = document.getElementById("message");
+    const tractorModelInput = document.getElementById("tractorModel");
+    const quantityInput = document.getElementById("quantity");
 
     if (subjectInput && prefillProduct) {
       subjectInput.value = prefillProduct + (prefillCode ? ` (${prefillCode})` : '');
     }
+    if (tractorModelInput && prefillModel) tractorModelInput.value = prefillModel;
     if (messageInput && prefillProduct) {
       let msg = `Hello GM Motors, I would like to check price and availability for ${prefillProduct}`;
       if (prefillModel) msg += ` for tractor model ${prefillModel}`;
@@ -473,13 +477,17 @@ document.addEventListener("DOMContentLoaded", function () {
       const name = document.getElementById("name") ? document.getElementById("name").value.trim() : '';
       const phone = document.getElementById("phone") ? document.getElementById("phone").value.trim() : '';
       const subject = subjectInput ? subjectInput.value.trim() : '';
+      const tractorModel = tractorModelInput ? tractorModelInput.value.trim() : '';
+      const quantity = quantityInput ? quantityInput.value.trim() : '';
       const message = messageInput ? messageInput.value.trim() : '';
 
       let waText = `*Inquiry – GM Motors Website*\n\n`;
       if (name) waText += `*Name:* ${name}\n`;
       if (phone) waText += `*Phone:* ${phone}\n`;
-      if (subject) waText += `*Part / Machine:* ${subject}\n`;
-      if (message) waText += `*Message:* ${message}\n\n`;
+      if (subject) waText += `*Part / Code:* ${subject}\n`;
+      if (tractorModel) waText += `*Tractor Model:* ${tractorModel}\n`;
+      if (quantity) waText += `*Quantity:* ${quantity}\n`;
+      if (message) waText += `*Dimensions / Details:* ${message}\n`;
       waText += `(Sent via GM Motors Website &ndash; Hikkaduwa)`;
 
       const submitBtn = contactForm.querySelector('button[type="submit"]');
@@ -487,7 +495,7 @@ document.addEventListener("DOMContentLoaded", function () {
       submitBtn.innerHTML = '<i class="fab fa-whatsapp me-2"></i>Opening WhatsApp with your inquiry...';
       submitBtn.disabled = true;
 
-      window.open("https://wa.me/94775699694?text=" + encodeURIComponent(waText), "_blank");
+      window.open(`https://wa.me/${shopInfo.whatsappNumber || '94775699694'}?text=` + encodeURIComponent(waText), "_blank");
 
       setTimeout(() => {
         submitBtn.innerHTML = origText;
@@ -502,8 +510,153 @@ document.addEventListener("DOMContentLoaded", function () {
     photoInquiryBtn.addEventListener('click', (e) => {
       e.preventDefault();
       const text = "Hello GM Motors, I need help identifying a spare part for my tractor. I will send a photo in this chat.";
-      window.open("https://wa.me/94775699694?text=" + encodeURIComponent(text), "_blank");
+      window.open(`https://wa.me/${shopInfo.whatsappNumber || '94775699694'}?text=` + encodeURIComponent(text), "_blank");
     });
   }
+
+  // ─── Premium interaction layer ───
+  const desktopNav = document.querySelector('.desktop-nav');
+  const syncPremiumScroll = () => desktopNav?.classList.toggle('is-scrolled', window.scrollY > 60);
+  syncPremiumScroll();
+  window.addEventListener('scroll', syncPremiumScroll, { passive: true });
+
+  const revealTargets = document.querySelectorAll('main section, .feature-box, .tip-card, .brand-card, .value-card, .contact-info-card, .product-card');
+  revealTargets.forEach((element, index) => {
+    element.classList.add('reveal-premium');
+    element.style.transitionDelay = `${Math.min(index % 6, 5) * 70}ms`;
+  });
+  if ('IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        revealObserver.unobserve(entry.target);
+      }
+    }), { threshold: .15 });
+    revealTargets.forEach(element => revealObserver.observe(element));
+  } else {
+    revealTargets.forEach(element => element.classList.add('is-visible'));
+  }
+
+  document.querySelectorAll('.feature-box, .tip-card, .brand-card, .product-card, .model-link').forEach(card => {
+    card.addEventListener('pointermove', event => {
+      const bounds = card.getBoundingClientRect();
+      card.style.setProperty('--mouse-x', `${event.clientX - bounds.left}px`);
+      card.style.setProperty('--mouse-y', `${event.clientY - bounds.top}px`);
+    }, { passive: true });
+  });
+
+  const heroCard = document.querySelector('.hero-shop-card');
+  if (heroCard && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    heroCard.addEventListener('pointermove', event => {
+      const bounds = heroCard.getBoundingClientRect();
+      const rotateY = ((event.clientX - bounds.left) / bounds.width - .5) * 10;
+      const rotateX = ((event.clientY - bounds.top) / bounds.height - .5) * -10;
+      heroCard.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+    });
+    heroCard.addEventListener('pointerleave', () => { heroCard.style.transform = ''; });
+  }
+
+  const heroSearchInput = document.querySelector('.hero-search input[type="search"]');
+  const heroSearch = document.querySelector('.hero-search');
+  if (heroSearchInput && heroSearch) {
+    const hint = document.createElement('span');
+    hint.className = 'hero-search-hint';
+    hint.textContent = '/';
+    heroSearch.appendChild(hint);
+    const suggestions = document.createElement('div');
+    suggestions.className = 'hero-suggestions';
+    suggestions.hidden = true;
+    heroSearch.appendChild(suggestions);
+    const quickItems = ['6205 Bearing', 'A-40 Mitsuboshi Belt', 'K75 Tractor Parts', 'RK 80', 'Sifang', 'NPR Engine Rings', 'Oil Seal 30 x 60 x 12'];
+    const renderSuggestions = query => {
+      const normalized = query.toLowerCase();
+      const matches = quickItems.filter(item => !normalized || item.toLowerCase().includes(normalized)).slice(0, 5);
+      suggestions.innerHTML = matches.map(item => `<a class="hero-suggestion" href="products.html?q=${encodeURIComponent(item)}"><i class="fas fa-arrow-right"></i><span>${item}</span><small>Parts</small></a>`).join('');
+      if (query) suggestions.innerHTML += `<a class="hero-suggestion" href="https://wa.me/${shopInfo.whatsappNumber || '94775699694'}?text=${encodeURIComponent(`Hello GM Motors, please help me find: ${query}`)}" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i><span>Ask on WhatsApp for “${query}”</span></a>`;
+      suggestions.hidden = !query && document.activeElement !== heroSearchInput;
+    };
+    heroSearchInput.addEventListener('focus', () => renderSuggestions(heroSearchInput.value.trim()));
+    heroSearchInput.addEventListener('input', () => renderSuggestions(heroSearchInput.value.trim()));
+    document.addEventListener('click', event => { if (!heroSearch.contains(event.target)) suggestions.hidden = true; });
+    document.addEventListener('keydown', event => { if (event.key === '/' && document.activeElement?.tagName !== 'INPUT') { event.preventDefault(); heroSearchInput.focus(); } });
+  }
+
+  const modelLinks = [...document.querySelectorAll('a[href*="products.html?model"]')];
+  if (modelLinks.length) {
+    const tabs = document.createElement('div');
+    tabs.className = 'model-tabs';
+    tabs.setAttribute('role', 'tablist');
+    tabs.innerHTML = '<button class="model-tab active" type="button" role="tab" data-model-group="popular">Popular Hand Tractors</button><button class="model-tab" type="button" role="tab" data-model-group="classic">Classic &amp; Compact Models</button>';
+    modelLinks[0].closest('.row')?.before(tabs);
+    const popular = ['RK 80', 'K75', 'Kubota 105', 'Sifang', 'Landmaster', 'Yanmar'];
+    const setModelGroup = group => {
+      tabs.querySelectorAll('.model-tab').forEach(tab => tab.classList.toggle('active', tab.dataset.modelGroup === group));
+      modelLinks.forEach(link => {
+        const label = link.textContent.trim();
+        const isPopular = popular.some(model => label.startsWith(model));
+        link.closest('[class*="col-"]')?.toggleAttribute('hidden', group === 'popular' ? !isPopular : isPopular);
+      });
+    };
+    tabs.addEventListener('click', event => { const tab = event.target.closest('.model-tab'); if (tab) setModelGroup(tab.dataset.modelGroup); });
+    setModelGroup('popular');
+  }
+
+  const brandRow = document.querySelector('.brands-section .d-flex.flex-wrap');
+  if (brandRow && !brandRow.classList.contains('brand-marquee')) {
+    const badges = [...brandRow.children];
+    const track = document.createElement('div');
+    track.className = 'brand-marquee-track';
+    badges.forEach(badge => track.appendChild(badge));
+    badges.forEach(badge => track.appendChild(badge.cloneNode(true)));
+    brandRow.className = 'brand-marquee';
+    brandRow.replaceChildren(track);
+  }
+
+  document.querySelectorAll('.photo-help-banner').forEach(banner => {
+    if (!banner.querySelector('.premium-steps')) {
+      const steps = document.createElement('div');
+      steps.className = 'premium-steps';
+      steps.innerHTML = '<div class="premium-step"><strong>01</strong><span>Snap the part</span></div><div class="premium-step"><strong>02</strong><span>Send via WhatsApp</span></div><div class="premium-step"><strong>03</strong><span>Match stock &amp; price</span></div>';
+      banner.querySelector('.col-lg-8')?.appendChild(steps);
+    }
+  });
+
+  document.querySelectorAll('.stat-value').forEach(element => {
+    const finalText = element.textContent.trim();
+    const numeric = parseInt(finalText, 10);
+    if (Number.isNaN(numeric) || element.dataset.counted) return;
+    element.dataset.counted = 'true';
+    element.dataset.final = finalText;
+    element.textContent = '0';
+    const animateCount = () => {
+      const start = performance.now();
+      const tick = now => {
+        const progress = Math.min((now - start) / 850, 1);
+        const eased = 1 - Math.pow(1 - progress, 4);
+        element.textContent = `${Math.round(numeric * eased)}${finalText.replace(String(numeric), '')}`;
+        if (progress < 1) requestAnimationFrame(tick);
+        else element.textContent = finalText;
+      };
+      requestAnimationFrame(tick);
+    };
+    if ('IntersectionObserver' in window) new IntersectionObserver((entries, observer) => { if (entries[0].isIntersecting) { animateCount(); observer.disconnect(); } }, { threshold: .4 }).observe(element);
+    else animateCount();
+  });
+
+  const showToast = message => {
+    let toast = document.querySelector('.toast-premium');
+    if (!toast) { toast = document.createElement('div'); toast.className = 'toast-premium'; document.body.appendChild(toast); }
+    toast.textContent = message;
+    toast.classList.add('show');
+    clearTimeout(toast.hideTimer);
+    toast.hideTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+  };
+  document.querySelectorAll('.shop-phone, .shop-address, a[href^="mailto:"]').forEach(element => {
+    element.addEventListener('dblclick', async event => {
+      event.preventDefault();
+      const value = element.textContent.trim();
+      try { await navigator.clipboard.writeText(value); showToast(`Copied ${value}`); } catch { showToast(value); }
+    });
+  });
 
 });

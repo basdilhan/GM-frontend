@@ -11,7 +11,7 @@ Repository: [https://github.com/basdilhan/GM-frontend](https://github.com/basdil
 
 - **Business Name:** GM Motors &ndash; Tractor Spare Parts
 - **Tagline / Establishment:** Since 1997 &bull; Your Trusted Partner
-- **Physical Address:** Fourway Junction, Hikkaluwa East, Hikkaduwa, Southern Province, Sri Lanka
+- **Physical Address:** Fourway Junction, Hikkaduwa East, Hikkaduwa, Southern Province, Sri Lanka
 - **Phone (Voice):** `0775699694` (International: `+94775699694`)
 - **WhatsApp:** `https://wa.me/94775699694`
 - **Email:** `samudu104@gmail.com`
@@ -79,6 +79,7 @@ Repository: [https://github.com/basdilhan/GM-frontend](https://github.com/basdil
 │-- css/
 │   └── style.css           # Design tokens, mobile bottom bar, modal, daylight contrast
 │-- js/
+│   ├── shop-info.js        # Central business contact, location, and hours configuration
 │   ├── products-data.js    # Central product records & WhatsApp URL generator
 │   └── script.js           # Catalogue engine, drawer, status, modal & interactions
 └── images/                 # Genuine shop photos and product category visuals
@@ -104,7 +105,7 @@ node test-website.js
 
 ## Maintaining Product Data
 
-To add or update spare parts, edit `js/products-data.js`. No HTML modifications required!
+To update shop contact details, location, or hours, edit `js/shop-info.js`. To add or update spare parts, edit `js/products-data.js`.
 
 Each product record supports:
 ```javascript

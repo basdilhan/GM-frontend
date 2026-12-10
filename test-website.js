@@ -25,9 +25,11 @@ console.log('--- 1. Testing js/products-data.js ---');
 try {
   const data = require('./js/products-data.js');
   assert(data.BUSINESS_INFO !== undefined, 'BUSINESS_INFO object exists');
-  assert(data.BUSINESS_INFO.phoneDisplay === '0775699694', 'Correct phone display: 0775699694');
+  assert(data.BUSINESS_INFO.phoneDisplay === '077 569 9694', 'Correct phone display: 077 569 9694');
   assert(data.BUSINESS_INFO.whatsappNumber === '94775699694', 'Correct WhatsApp number: 94775699694');
-  assert(data.BUSINESS_INFO.address.locality.includes('Hikkaluwa'), 'Correct locality: Hikkaluwa East');
+  assert(data.BUSINESS_INFO.address.locality === 'Hikkaduwa East', 'Correct locality: Hikkaduwa East');
+  assert(data.BUSINESS_INFO.address.full === 'Fourway Junction, Hikkaduwa East, Hikkaduwa, Southern Province, Sri Lanka', 'Correct full shop address');
+  assert(data.BUSINESS_INFO.mapsUrl === 'https://maps.app.goo.gl/N1KxEUKqQTb4CfQ67', 'Maps URL comes from shop configuration');
   assert(data.BUSINESS_INFO.address.city === 'Hikkaduwa', 'Correct city: Hikkaduwa');
   assert(data.CATEGORIES.length >= 6, `Categories loaded (count: ${data.CATEGORIES.length})`);
   assert(data.TRACTOR_MODELS.length >= 6, `Tractor models loaded (count: ${data.TRACTOR_MODELS.length})`);
@@ -75,6 +77,9 @@ pages.forEach(page => {
   assert(content.includes('mobile-top-header'), `${page}: Includes mobile top header`);
   assert(content.includes('mobile-drawer'), `${page}: Includes mobile drawer`);
   assert(content.includes('mobile-bottom-bar'), `${page}: Includes unified mobile bottom action bar`);
+  assert(content.includes('desktop-nav'), `${page}: Includes unified desktop top navigation`);
+  assert(content.includes('js/shop-info.js'), `${page}: Loads centralized shop configuration`);
+  assert(!content.includes('Hikkaluwa East'), `${page}: No misspelled locality remains`);
   assert(content.includes('js/products-data.js'), `${page}: References js/products-data.js`);
 
   // Verify no placeholder "#" links in navigation or footer
@@ -89,6 +94,12 @@ const contactContent = fs.readFileSync(path.join(__dirname, 'contact.html'), 'ut
 assert(contactContent.includes('6.1414084') && contactContent.includes('80.1355102'), 'contact.html: Embedded map contains exact verified coordinates (6.1414084, 80.1355102)');
 assert(contactContent.includes('https://maps.app.goo.gl/N1KxEUKqQTb4CfQ67'), 'contact.html: Directions link points to verified Google Maps business place');
 assert(contactContent.includes('contactForm'), 'contact.html: Includes inquiry preparation form');
+assert(contactContent.includes('id="tractorModel" required'), 'contact.html: Requires tractor model');
+assert(contactContent.includes('id="quantity"'), 'contact.html: Collects requested quantity');
+
+const homeContent = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
+assert(homeContent.includes('name="q"') && homeContent.includes('action="products.html"'), 'index.html: Hero search submits to catalogue');
+['1997', '29+', '12+', '100%'].forEach(value => assert(homeContent.includes(`class="stat-value">${value}</div>`), `index.html: Shows fixed ${value} trust metric`));
 
 // 4. Stylesheet Verification
 console.log('\n--- 4. Testing css/style.css ---');
