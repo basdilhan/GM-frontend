@@ -2498,3 +2498,28 @@ body::after { content: ''; position: fixed; inset: 0; pointer-events: none; z-in
 .toast-premium.show { opacity: 1; transform: translateY(0); }
 @media (max-width: 767px) { .hero-section::after { width: 220px; height: 220px; right: -80px; top: 12%; } .premium-steps { display: grid; grid-template-columns: 1fr; } .premium-step + .premium-step::before { display: none; } .toast-premium { right: 16px; bottom: 88px; left: 16px; text-align: center; } .model-tabs { display: flex; width: 100%; } .model-tab { flex: 1; padding: 0 8px; font-size: .78rem; } }
 @media (prefers-reduced-motion: reduce) { .hero-section::after { animation: none; } .hero-section .container, .reveal-premium { opacity: 1; transform: none; transition: none; } }
+
+/* Compact catalogue controls keep products visible above the fold. */
+.catalog-header-bar { padding: 10px 12px; margin-bottom: 12px; }
+.catalog-header-bar { transition: padding .25s ease, box-shadow .25s ease; }
+.catalog-header-bar.is-condensed { padding: 6px 10px; box-shadow: 0 8px 22px rgba(15,23,42,.14); }
+.catalog-header-bar.is-condensed .filter-group-title,
+.catalog-header-bar.is-condensed .filter-pills-row { display: none; }
+.catalog-header-bar.is-condensed .catalog-search-wrapper { margin-bottom: 5px !important; }
+.catalog-header-bar.is-condensed .active-filters-bar { margin-top: 0; padding-top: 0; border-top: 0; }
+.catalog-header-bar .catalog-search-wrapper { margin-bottom: 8px !important; }
+.catalog-search-input { min-height: 44px; padding: 9px 40px; font-size: .9rem; }
+.catalog-header-bar .mb-3 { margin-bottom: 8px !important; }
+.filter-group-title { margin-bottom: 4px; font-size: .7rem; letter-spacing: .07em; }
+.filter-pills-row { gap: 5px; margin-bottom: 7px; padding-bottom: 3px; }
+.pill-btn { min-height: 36px; padding: 6px 11px; font-size: .74rem; gap: 5px; }
+.active-filters-bar { padding-top: 8px; margin-top: 7px; gap: 8px; }
+.results-count-badge, .clear-filters-btn { font-size: .76rem; }
+@media (max-width: 991px) {
+  .catalog-header-bar { top: 62px; }
+}
+@media (max-width: 575px) {
+  .catalog-header-bar { padding: 8px; }
+  .catalog-search-input { min-height: 42px; }
+  .pill-btn { min-height: 34px; padding: 5px 9px; font-size: .72rem; }
+}

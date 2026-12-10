@@ -520,6 +520,16 @@ document.addEventListener("DOMContentLoaded", function () {
   syncPremiumScroll();
   window.addEventListener('scroll', syncPremiumScroll, { passive: true });
 
+  const catalogHeaderBar = document.querySelector('.catalog-header-bar');
+  if (catalogHeaderBar) {
+    const syncCatalogHeader = () => {
+      if (!catalogHeaderBar.classList.contains('is-condensed') && window.scrollY > 260) catalogHeaderBar.classList.add('is-condensed');
+      if (catalogHeaderBar.classList.contains('is-condensed') && window.scrollY < 120) catalogHeaderBar.classList.remove('is-condensed');
+    };
+    syncCatalogHeader();
+    window.addEventListener('scroll', syncCatalogHeader, { passive: true });
+  }
+
   const revealTargets = document.querySelectorAll('main section, .feature-box, .tip-card, .brand-card, .value-card, .contact-info-card, .product-card');
   revealTargets.forEach((element, index) => {
     element.classList.add('reveal-premium');
