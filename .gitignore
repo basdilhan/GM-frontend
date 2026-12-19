@@ -1,0 +1,7 @@
+inventory-app/backend/.venv/
+inventory-app/data/*.db
+inventory-app/backups/
+inventory-app/frontend/node_modules/
+inventory-app/frontend/dist/
+__pycache__/
+*.pyc
